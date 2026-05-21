@@ -30,6 +30,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 * {
@@ -45,6 +46,7 @@ body {
   flex-direction: column;
   background: var(--bg-gradient);
   overflow-x: hidden;
+  width: 100%;
 }
 
 #root {

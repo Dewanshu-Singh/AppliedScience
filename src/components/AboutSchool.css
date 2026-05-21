@@ -1,0 +1,168 @@
+.aboutschool-section {
+  width: 100%;
+  padding: 90px 24px;
+  background-image: linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.92)), url('../assets/about_school_bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  position: relative;
+}
+
+.aboutschool-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Header styling */
+.aboutschool-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.about-label {
+  color: var(--accent-blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.about-title {
+  color: var(--primary-blue);
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.about-underline {
+  width: 80px;
+  height: 4px;
+  background-color: var(--primary-blue);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Three Cards Grid */
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.about-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 35px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.about-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 52, 143, 0.12);
+  box-shadow: 0 20px 40px rgba(0, 52, 143, 0.05);
+}
+
+.about-card-text {
+  color: #334155;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+/* Wide Quote Card */
+.about-quote-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 40px 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  transition: transform 0.35s ease;
+}
+
+.about-quote-card:hover {
+  transform: scale(1.01);
+}
+
+.quote-icon-container {
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quote-sparkle-svg {
+  animation: about-sparkle-float 3s ease-in-out infinite alternate;
+}
+
+@keyframes about-sparkle-float {
+  from { transform: translateY(0px) rotate(0deg); }
+  to { transform: translateY(-4px) rotate(15deg); }
+}
+
+.about-blockquote {
+  color: var(--primary-blue);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.5;
+  max-width: 900px;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Responsiveness Settings */
+@media (max-width: 991px) {
+  .aboutschool-section {
+    padding: 60px 24px;
+  }
+
+  .about-title {
+    font-size: 2.2rem;
+  }
+
+  .about-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-blockquote {
+    font-size: 1.25rem;
+  }
+
+  .about-quote-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 575px) {
+  .aboutschool-section {
+    padding: 40px 16px;
+  }
+
+  .about-title {
+    font-size: 1.8rem;
+  }
+
+  .about-card {
+    padding: 24px;
+  }
+
+  .about-blockquote {
+    font-size: 1.1rem;
+  }
+}

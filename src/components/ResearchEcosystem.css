@@ -1,0 +1,166 @@
+.eco-section {
+  width: 100%;
+  padding: 80px 24px;
+  background-color: #EFF6FF;
+  position: relative;
+}
+
+.eco-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.eco-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.eco-badge {
+  color: var(--accent-blue);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.eco-heading {
+  color: var(--primary-blue);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.eco-underline {
+  width: 60px;
+  height: 4px;
+  background-color: var(--primary-blue);
+  margin-top: 16px;
+  border-radius: 10px;
+}
+
+/* 4-Column Card Grid */
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.eco-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 40px 24px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 52, 143, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+}
+
+.eco-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 52, 143, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 52, 143, 0.09);
+}
+
+.eco-icon-wrapper {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 6px 16px rgba(30, 136, 229, 0.25);
+  transition: all 0.3s ease;
+}
+
+.eco-card:hover .eco-icon-wrapper {
+  background-color: var(--primary-blue);
+  transform: scale(1.05) rotate(3deg);
+  box-shadow: 0 8px 20px rgba(0, 52, 143, 0.3);
+}
+
+.ecosystem-icon-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.eco-card-title {
+  color: var(--text-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eco-card-badge {
+  color: var(--accent-blue);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+.eco-card-description {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Responsiveness Settings */
+@media (max-width: 1199px) {
+  .eco-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  
+  .eco-card-title {
+    min-height: auto;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 991px) {
+  .eco-heading {
+    font-size: 1.95rem;
+  }
+}
+
+@media (max-width: 650px) {
+  .eco-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .eco-card {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 575px) {
+  .eco-section {
+    padding: 60px 16px;
+  }
+  
+  .eco-heading {
+    font-size: 1.6rem;
+  }
+}

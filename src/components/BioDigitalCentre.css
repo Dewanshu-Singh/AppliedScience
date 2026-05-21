@@ -1,0 +1,547 @@
+.biodigital-section {
+  width: 100%;
+  padding: 80px 24px;
+  background-color: #EFF6FF;
+  position: relative;
+}
+
+.biodigital-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  background-color: #ffffff;
+  border-radius: 32px;
+  border: 6px solid var(--primary-blue);
+  padding: 50px;
+  box-shadow: 0 20px 50px rgba(0, 52, 143, 0.08);
+}
+
+/* Header block styling */
+.biodigital-header-block {
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.bd-header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+
+.bd-header-title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+}
+
+.bd-header-left-badge-row {
+  display: flex;
+  align-items: center;
+}
+
+.bd-flagship-badge {
+  background-color: #FFA000;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(255, 160, 0, 0.2);
+}
+
+.sparkle-icon {
+  animation: bd-sparkle-pulse 1.5s infinite;
+}
+
+@keyframes bd-sparkle-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.bd-header-text-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.bd-title-icon-wrapper {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 15px rgba(0, 52, 143, 0.25);
+}
+
+.bd-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.bd-main-title {
+  color: var(--primary-blue);
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.bd-subtitle {
+  color: var(--accent-blue);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Shodh AI Logo */
+.bd-header-brand-container {
+  flex-shrink: 0;
+}
+
+.shodh-logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #F0F7FF;
+  border: 1px solid rgba(0, 52, 143, 0.08);
+  padding: 8px 16px;
+  border-radius: 14px;
+}
+
+.shodh-logo-svg {
+  animation: bd-float 3s ease-in-out infinite alternate;
+}
+
+@keyframes bd-float {
+  from { transform: translateY(0px) rotate(0deg); }
+  to { transform: translateY(-2px) rotate(2deg); }
+}
+
+.shodh-logo-text {
+  color: var(--primary-blue);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.bd-section-description {
+  color: var(--text-gray);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 1000px;
+}
+
+/* Sub-sections common layout */
+.bd-sub-section {
+  border-top: 1px solid var(--border-color);
+  padding: 40px 0;
+  text-align: left;
+}
+
+.bd-sub-label {
+  color: var(--accent-blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+
+/* Flagship Programs Cards */
+.bd-programs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.bd-program-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 52, 143, 0.03);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.bd-program-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 52, 143, 0.15);
+  box-shadow: 0 16px 32px rgba(0, 52, 143, 0.08);
+}
+
+.bd-card-header {
+  background-color: #00348F;
+  color: #ffffff;
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bd-card-header-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.bd-card-degree {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.bd-card-major {
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+}
+
+.bd-card-duration-badge {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.bd-card-body {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.bd-card-description {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.bd-card-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.bd-bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.outline-check-svg {
+  flex-shrink: 0;
+}
+
+.bd-card-outcome-panel {
+  background-color: #F0F7FF;
+  border-left: 4px solid var(--accent-blue);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+  margin-top: auto;
+}
+
+.bd-outcome-text {
+  color: var(--primary-blue);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* State-of-the-Art Labs Section */
+.bd-labs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.bd-lab-card {
+  background-color: #F8FAFC;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.bd-lab-card:hover {
+  transform: translateY(-4px);
+  background-color: #ffffff;
+  border-color: rgba(0, 52, 143, 0.15);
+  box-shadow: 0 10px 24px rgba(0, 52, 143, 0.05);
+}
+
+.bd-lab-icon-container {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(30, 136, 229, 0.2);
+  transition: all 0.3s ease;
+}
+
+.bd-lab-card:hover .bd-lab-icon-container {
+  background-color: var(--primary-blue);
+  transform: scale(1.05);
+}
+
+.lab-icon-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.bd-lab-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.bd-lab-title {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.bd-lab-desc {
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+/* Footer layout */
+.bd-footer-layout {
+  border-top: 1px solid var(--border-color);
+  padding-top: 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 50px;
+  align-items: stretch;
+}
+
+.bd-careers-container {
+  text-align: left;
+}
+
+.bd-careers-heading {
+  color: var(--primary-blue);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.bd-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.bd-career-pill {
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.bd-career-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background-color: #F0F7FF;
+  transform: scale(1.02);
+}
+
+/* Why Choose Us Blue Card */
+.bd-whyus-card {
+  background: linear-gradient(135deg, #00348F 0%, #1565C0 100%);
+  border-radius: 24px;
+  padding: 32px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(0, 52, 143, 0.15);
+}
+
+.bd-whyus-badge {
+  background-color: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.bd-whyus-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.bd-whyus-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.yellow-star-svg {
+  color: #FFC107;
+  flex-shrink: 0;
+}
+
+.bd-whyus-cta-btn {
+  background-color: #ffffff;
+  color: var(--primary-blue);
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 14px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 28px;
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.bd-whyus-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  background-color: #F8FAFC;
+}
+
+.bd-cta-arrow {
+  transition: transform 0.2s ease;
+}
+
+.bd-whyus-cta-btn:hover .bd-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* Responsiveness Settings */
+@media (max-width: 1199px) {
+  .bd-labs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 991px) {
+  .biodigital-container {
+    padding: 30px;
+  }
+  
+  .bd-header-top-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .shodh-logo-wrapper {
+    align-self: flex-start;
+  }
+  
+  .bd-main-title {
+    font-size: 1.8rem;
+  }
+  
+  .bd-programs-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .bd-footer-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 650px) {
+  .bd-labs-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bd-header-text-layout {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 575px) {
+  .biodigital-section {
+    padding: 40px 16px;
+  }
+  
+  .biodigital-container {
+    padding: 20px;
+    border-radius: 20px;
+    border-width: 4px;
+  }
+  
+  .bd-main-title {
+    font-size: 1.45rem;
+  }
+  
+  .bd-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .bd-card-header {
+    padding: 20px;
+  }
+  
+  .bd-card-body {
+    padding: 20px;
+  }
+  
+  .bd-lab-card {
+    padding: 16px;
+  }
+}

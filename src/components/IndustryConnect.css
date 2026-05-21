@@ -1,0 +1,131 @@
+.connect-section {
+  width: 100%;
+  padding: 80px 24px;
+  background-color: #EFF6FF;
+  position: relative;
+}
+
+.connect-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.connect-title-block {
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.connect-heading {
+  color: var(--primary-blue);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  max-width: 800px;
+  line-height: 1.25;
+}
+
+.connect-underline {
+  width: 80px;
+  height: 5px;
+  background-color: var(--primary-blue);
+  margin-top: 14px;
+  border-radius: 10px;
+}
+
+/* 2x2 Grid */
+.connect-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+}
+
+.connect-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 30px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.connect-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 52, 143, 0.15);
+  box-shadow: 0 16px 36px rgba(0, 52, 143, 0.08);
+}
+
+.connect-icon-wrapper {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(30, 136, 229, 0.2);
+  transition: all 0.3s ease;
+}
+
+.connect-card:hover .connect-icon-wrapper {
+  background-color: var(--primary-blue);
+  transform: rotate(5deg) scale(1.05);
+}
+
+.connect-icon-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.connect-card-content {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.connect-card-title {
+  color: var(--text-dark);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.connect-card-description {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Responsiveness Settings */
+@media (max-width: 991px) {
+  .connect-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .connect-heading {
+    font-size: 1.95rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .connect-section {
+    padding: 60px 16px;
+  }
+  
+  .connect-heading {
+    font-size: 1.6rem;
+  }
+  
+  .connect-card {
+    flex-direction: column;
+    padding: 24px;
+    gap: 16px;
+  }
+}

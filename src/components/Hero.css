@@ -1,0 +1,545 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 75px);
+  display: flex;
+  align-items: center;
+  padding: 60px 24px;
+  background: radial-gradient(circle at 80% 30%, rgba(227, 242, 253, 0.6) 0%, rgba(255, 255, 255, 0) 50%),
+              radial-gradient(circle at 10% 80%, rgba(239, 246, 255, 0.8) 0%, rgba(255, 255, 255, 0) 60%);
+  overflow: hidden;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+  width: 100%;
+}
+
+/* Left Column: Typography and Content */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  padding: 8px 18px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.badge-highlight {
+  color: var(--primary-blue);
+}
+
+.badge-divider {
+  margin: 0 8px;
+  color: #CBD5E1;
+}
+
+.badge-text {
+  color: var(--text-light);
+}
+
+.hero-title {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.title-primary {
+  color: var(--primary-blue);
+}
+
+.title-accent {
+  color: var(--accent-blue);
+}
+
+.hero-description {
+  color: var(--text-gray);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 580px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary-cta {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(30, 136, 229, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.btn-primary-cta:hover {
+  background-color: var(--primary-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 52, 143, 0.35);
+}
+
+.arrow-icon {
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-primary-cta:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+.btn-secondary-cta {
+  background-color: #ffffff;
+  color: var(--primary-blue);
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: 2px solid var(--primary-blue);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.btn-secondary-cta:hover {
+  background-color: rgba(0, 52, 143, 0.04);
+  transform: translateY(-2px);
+}
+
+.download-icon {
+  transition: transform 0.2s ease;
+}
+
+.btn-secondary-cta:hover .download-icon {
+  transform: translateY(2px);
+}
+
+/* Right Column: Admissions Card Form */
+.hero-form-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.hero-form-card, .form-success-card {
+  background-color: #ffffff;
+  border: 6px solid var(--primary-blue);
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(0, 52, 143, 0.12);
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 24px;
+  position: relative;
+}
+
+.form-badge-container {
+  display: flex;
+  justify-content: center;
+  margin-top: -8px;
+  margin-bottom: 12px;
+}
+
+.form-status-badge {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 10px rgba(255, 179, 0, 0.25);
+}
+
+.form-title {
+  color: var(--primary-blue);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.admissions-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.form-group input, 
+.form-group select {
+  width: 100%;
+  background-color: var(--bg-card-form);
+  border: 1.5px solid #E2E8F0;
+  color: var(--text-dark);
+  font-size: 0.9rem;
+  padding: 11px 16px;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.form-group input::placeholder {
+  color: #94A3B8;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+  border-color: var(--primary-blue);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0, 52, 143, 0.1);
+}
+
+.form-group input.input-error, 
+.form-group select.input-error {
+  border-color: #EF4444;
+  background-color: #FEF2F2;
+}
+
+.form-group input.input-error:focus, 
+.form-group select.input-error:focus {
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.phone-group {
+  position: relative;
+}
+
+.phone-group input {
+  padding-left: 54px;
+}
+
+.country-code {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-gray);
+  font-weight: 500;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.half-width {
+  flex: 1;
+}
+
+/* Captcha Layout */
+.captcha-section {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+
+.captcha-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #EFF6FF;
+  border: 1.5px solid #BFDBFE;
+  padding: 10px 14px;
+  border-radius: 12px;
+  height: 45px;
+  width: 120px;
+}
+
+.captcha-text {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  letter-spacing: 0.05em;
+}
+
+.btn-captcha-refresh {
+  background: transparent;
+  border: none;
+  color: var(--primary-blue);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.btn-captcha-refresh:hover {
+  transform: rotate(180deg);
+}
+
+.captcha-input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.captcha-input-group input {
+  background-color: var(--bg-card-form);
+  border: 1.5px solid #E2E8F0;
+  font-size: 0.9rem;
+  padding: 11px 16px;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.25s ease;
+  height: 45px;
+  text-align: center;
+}
+
+.captcha-input-group input:focus {
+  border-color: var(--primary-blue);
+  background-color: #ffffff;
+}
+
+/* Consent Checkbox */
+.consent-group {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: relative;
+  top: 2px;
+  height: 18px;
+  width: 18px;
+  background-color: var(--bg-card-form);
+  border: 1.5px solid #CBD5E1;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.checkbox-label:hover input ~ .checkmark {
+  border-color: var(--primary-blue);
+}
+
+.checkbox-label input:checked ~ .checkmark {
+  background-color: var(--primary-blue);
+  border-color: var(--primary-blue);
+}
+
+.checkmark::after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.checkbox-label input:checked ~ .checkmark::after {
+  display: block;
+}
+
+.checkbox-label .checkmark::after {
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.consent-text {
+  font-size: 0.73rem;
+  color: var(--text-gray);
+  line-height: 1.4;
+}
+
+.btn-submit {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  border: none;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(0, 52, 143, 0.25);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.btn-submit:hover {
+  background-color: #083473;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 52, 143, 0.35);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* Error Text styles */
+.error-text {
+  color: #EF4444;
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.block-error {
+  margin-top: 6px;
+  padding-left: 28px;
+}
+
+/* Success Card styling */
+.form-success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 30px;
+}
+
+.success-icon-wrapper {
+  margin-bottom: 24px;
+  background-color: #EFF6FF;
+  border-radius: 50%;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-success-card h2 {
+  color: var(--primary-blue);
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+.form-success-card p {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+.btn-success-reset {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-success-reset:hover {
+  background-color: #083473;
+}
+
+/* Responsiveness Settings */
+@media (max-width: 991px) {
+  .hero-section {
+    padding: 40px 20px;
+  }
+  
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .hero-title {
+    font-size: 2.6rem;
+  }
+  
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-actions {
+    justify-content: center;
+  }
+  
+  .hero-form-card, .form-success-card {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 575px) {
+  .hero-title {
+    font-size: 2.1rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+  }
+  
+  .btn-primary-cta, .btn-secondary-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .hero-form-card, .form-success-card {
+    padding: 24px 16px;
+  }
+}

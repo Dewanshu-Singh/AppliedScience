@@ -1,0 +1,286 @@
+.prog-section {
+  width: 100%;
+  padding: 80px 24px;
+  background-color: #EFF6FF;
+  position: relative;
+}
+
+.prog-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.prog-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.prog-badge {
+  color: var(--accent-blue);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.prog-heading {
+  color: var(--primary-blue);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.prog-underline {
+  width: 60px;
+  height: 4px;
+  background-color: var(--primary-blue);
+  margin-top: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.prog-subheading {
+  color: var(--text-gray);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  max-width: 800px;
+}
+
+/* 3-Column Card Layout */
+.prog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.prog-card {
+  background-color: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 52, 143, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.prog-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(0, 52, 143, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 52, 143, 0.1);
+}
+
+/* Card Header Banner */
+.prog-card-header {
+  padding: 30px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bsc-header {
+  background-color: #00348F;
+}
+
+.hons-header {
+  background-color: #00348F;
+}
+
+.msc-header {
+  background-color: #00348F;
+}
+
+.prog-header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.prog-card-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.prog-card-subtitle {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.prog-duration-badge {
+  background-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Card Body */
+.prog-card-body {
+  padding: 30px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.prog-description {
+  color: var(--text-gray);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.specs-heading {
+  color: var(--text-light);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.specs-pill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.spec-pill {
+  background-color: #F0F7FF;
+  border: 1px solid rgba(0, 52, 143, 0.05);
+  border-radius: 12px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.spec-pill:hover {
+  background-color: #E0F2FE;
+  border-color: rgba(0, 52, 143, 0.15);
+  transform: translateY(-1px);
+}
+
+.pill-icon {
+  color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.spec-pill:hover .pill-icon {
+  color: var(--primary-blue);
+}
+
+.spec-pill-text {
+  color: var(--text-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Card Footer */
+.prog-card-footer {
+  padding: 20px 30px;
+  background-color: #F8FAFC;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.specs-count {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.prog-apply-link {
+  background: none;
+  border: none;
+  color: var(--accent-blue);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  transition: all 0.2s ease;
+}
+
+.prog-apply-link:hover {
+  color: var(--primary-blue);
+}
+
+.apply-arrow {
+  transition: transform 0.2s ease;
+}
+
+.prog-apply-link:hover .apply-arrow {
+  transform: translateX(4px);
+}
+
+/* Responsiveness Settings */
+@media (max-width: 1024px) {
+  .prog-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 991px) {
+  .prog-heading {
+    font-size: 1.95rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .prog-section {
+    padding: 60px 16px;
+  }
+  
+  .prog-heading {
+    font-size: 1.6rem;
+  }
+  
+  .prog-subheading {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  .prog-card-header {
+    padding: 24px;
+  }
+  
+  .prog-card-body {
+    padding: 24px;
+  }
+  
+  .specs-pill-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .prog-card-footer {
+    padding: 16px 24px;
+  }
+}

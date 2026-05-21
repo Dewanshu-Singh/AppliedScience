@@ -1,0 +1,112 @@
+.recruiters-section {
+  width: 100%;
+  padding: 60px 24px 80px;
+  background-color: #F8FAFC;
+}
+
+.recruiters-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.recruiters-title-block {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.recruiters-label {
+  color: var(--primary-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.recruiters-heading {
+  color: var(--primary-blue);
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.title-underline {
+  width: 70px;
+  height: 4px;
+  background-color: var(--primary-blue);
+  margin: 12px auto 0;
+  border-radius: 10px;
+}
+
+/* Grids Layout */
+.recruiters-grid-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.recruiter-box {
+  background-color: #E6F3FF;
+  border: 4px solid var(--primary-blue);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0, 52, 143, 0.05);
+}
+
+.box-title {
+  color: var(--primary-blue);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+  text-align: center;
+  display: block;
+}
+
+.recruiters-bottom-box {
+  width: 100%;
+  display: block;
+  padding: 16px;
+}
+
+/* Placements Image Styling */
+.placement-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 52, 143, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.placement-image:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 52, 143, 0.15);
+}
+
+/* Responsiveness Settings */
+@media (max-width: 1024px) {
+  .recruiters-grid-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .recruiters-heading {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .recruiters-section {
+    padding: 50px 16px 60px;
+  }
+
+  .recruiters-heading {
+    font-size: 1.7rem;
+  }
+}

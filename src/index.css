@@ -73,6 +73,7 @@ button, input, select, textarea {
 }
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;
+}
 
 /* Global Responsive Layout Transitions */
 .hero-container, 

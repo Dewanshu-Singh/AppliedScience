@@ -541,5 +541,31 @@
   
   .hero-form-card, .form-success-card {
     padding: 24px 16px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    margin: 0 auto;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .captcha-section {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .captcha-display {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .form-group input,
+  .form-group select {
+    min-width: 0;
   }
 }

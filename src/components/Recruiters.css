@@ -1,7 +1,7 @@
 .recruiters-section {
   width: 100%;
-  padding: 60px 24px 80px;
-  background-color: #F8FAFC;
+  padding: 80px 24px 100px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #ffffff 100%);
 }
 
 .recruiters-container {
@@ -12,181 +12,179 @@
 
 .recruiters-title-block {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 60px;
 }
 
 .recruiters-label {
   color: var(--primary-blue);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
 }
 
 .recruiters-heading {
-  color: var(--primary-blue);
-  font-size: 2.3rem;
+  color: #0F172A;
+  font-size: 2.8rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.recruiters-subtitle {
+  color: #64748B;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .title-underline {
-  width: 70px;
+  width: 60px;
   height: 4px;
-  background-color: var(--primary-blue);
-  margin: 12px auto 0;
+  background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+  margin: 20px auto 0;
   border-radius: 10px;
 }
 
-/* Grids Layout */
-.recruiters-grid-top {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 24px;
-  width: 100%;
+/* Categories Container */
+.recruiters-content {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
 }
 
-.recruiter-box {
-  background-color: #E6F3FF;
-  border: 4px solid var(--primary-blue);
-  border-radius: 20px;
-  padding: 24px;
+.recruiter-category {
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 10px 25px rgba(0, 52, 143, 0.05);
 }
 
-.box-title {
-  color: var(--primary-blue);
-  font-size: 0.95rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  margin-bottom: 20px;
-  text-align: center;
-  display: block;
+.category-title {
+  color: #334155;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  position: relative;
+  display: inline-block;
 }
 
-.recruiters-bottom-box {
-  width: 100%;
-  display: block;
-  padding: 16px;
+.category-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 3px;
+  background-color: #E2E8F0;
+  border-radius: 4px;
 }
 
-/* Grids Styling */
-.logos-grid {
-  display: grid;
-  width: 100%;
-  border-top: 1px solid #93C5FD;
-  border-left: 1px solid #93C5FD;
-  background-color: #ffffff;
-  gap: 0;
-}
-
-.pharma-grid {
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.research-grid {
-  grid-template-columns: repeat(5, 1fr);
-}
-
-.bottom-grid {
+/* Premium Grids */
+.premium-logos-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  border: none;
-  background-color: transparent;
-  gap: 0;
+  gap: 20px;
+  width: 100%;
 }
 
-.logo-item, .logo-text-item {
-  border-right: 1px solid #93C5FD;
-  border-bottom: 1px solid #93C5FD;
-  border-radius: 0;
-  padding: 8px 6px;
+.bottom-sectors-grid {
+  gap: 16px;
+}
+
+/* Premium Logo Cards */
+.premium-logo-card, .premium-text-card {
+  background-color: #ffffff;
+  border: 1px solid #F1F5F9;
+  border-radius: 16px;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ffffff;
-  min-height: 55px;
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
-  box-shadow: none;
+  min-height: 90px;
+  min-width: 140px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
   cursor: pointer;
-  position: relative;
 }
 
-.bottom-grid .logo-item, .bottom-grid .logo-text-item {
-  flex: 1 1 calc(11% - 1px);
-  min-width: 80px;
-  border-top: 1px solid #93C5FD;
-  border-left: 1px solid #93C5FD;
-  margin: -1px 0 0 -1px; /* Collapsed borders for flexwrap */
+.premium-text-card {
+  min-height: 70px;
 }
 
-.logo-item:hover, .logo-text-item:hover {
-  transform: scale(1.1);
-  box-shadow: 0 10px 25px rgba(0, 52, 143, 0.2);
-  z-index: 10;
-  border-radius: 6px;
-  border-color: transparent;
-}
-
-.logo-item img {
-  max-width: 100%;
-  max-height: 35px;
+.premium-logo-card img {
+  max-width: 120px;
+  max-height: 45px;
   object-fit: contain;
-  transition: transform 0.2s ease;
+  filter: grayscale(100%) opacity(0.7);
+  transition: all 0.4s ease;
 }
 
-.logo-text-item span {
-  font-size: 0.55rem;
+.premium-text-card span {
+  font-size: 0.7rem;
   font-weight: 800;
-  color: #0F172A;
+  color: #64748B;
   text-align: center;
   text-transform: uppercase;
-  line-height: 1.2;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+/* Hover Effects */
+.premium-logo-card:hover, .premium-text-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0, 52, 143, 0.08);
+  border-color: #DBEAFE;
+}
+
+.premium-logo-card:hover img {
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.05);
+}
+
+.premium-text-card:hover span {
+  color: var(--primary-blue);
 }
 
 /* Responsiveness Settings */
 @media (max-width: 1024px) {
-  .recruiters-grid-top {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  
   .recruiters-heading {
-    font-size: 2rem;
-  }
-  
-  .bottom-grid .logo-item, .bottom-grid .logo-text-item {
-    flex: 1 1 calc(20% - 1px);
+    font-size: 2.4rem;
   }
 }
 
 @media (max-width: 768px) {
-  .pharma-grid, .research-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .premium-logo-card, .premium-text-card {
+    min-width: calc(33.33% - 20px);
+    padding: 12px;
   }
 }
 
 @media (max-width: 575px) {
   .recruiters-section {
-    padding: 50px 16px 60px;
+    padding: 60px 16px;
   }
 
   .recruiters-heading {
-    font-size: 1.7rem;
+    font-size: 2rem;
   }
 
-  .pharma-grid, .research-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .premium-logos-grid {
+    gap: 12px;
   }
 
-  .bottom-grid .logo-item, .bottom-grid .logo-text-item {
-    flex: 1 1 calc(33.33% - 1px);
+  .premium-logo-card, .premium-text-card {
+    min-width: calc(50% - 12px);
+    min-height: 80px;
+  }
+  
+  .premium-logo-card img {
+    max-width: 100px;
+    max-height: 40px;
   }
 }
 

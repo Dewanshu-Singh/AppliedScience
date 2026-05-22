@@ -57,53 +57,55 @@ export default function Recruiters() {
         
         {/* Title */}
         <div className="recruiters-title-block scroll-reveal">
-          <span className="recruiters-label">PLACEMENTS</span>
+          <span className="recruiters-label">GLOBAL PLACEMENTS</span>
           <h2 className="recruiters-heading">Our Top Recruiters</h2>
+          <p className="recruiters-subtitle">Partnering with industry leaders to launch exceptional careers.</p>
           <div className="title-underline"></div>
         </div>
 
-        {/* Top Split Containers */}
-        <div className="recruiters-grid-top scroll-reveal">
+        {/* Categories Container */}
+        <div className="recruiters-content scroll-reveal">
           
-          {/* Pharma & Industry Box */}
-          <div className="recruiter-box">
-            <span className="box-title">PHARMA &amp; INDUSTRY</span>
-            <div className="logos-grid pharma-grid">
+          {/* Pharma & Industry */}
+          <div className="recruiter-category">
+            <h3 className="category-title">Pharma &amp; Industry</h3>
+            <div className="premium-logos-grid">
               {pharmaLogos.map((logo, idx) => (
-                <div className="logo-item" key={idx}>
-                  <img src={`/${logo}`} alt="Pharma Company Logo" />
+                <div className="premium-logo-card" key={idx}>
+                  <img src={`/${logo}`} alt="Pharma Company Logo" loading="lazy" />
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Research Institutes Box */}
-          <div className="recruiter-box">
-            <span className="box-title">RESEARCH INSTITUTES</span>
-            <div className="logos-grid research-grid">
+          {/* Research Institutes */}
+          <div className="recruiter-category">
+            <h3 className="category-title">Research Institutes</h3>
+            <div className="premium-logos-grid">
               {researchLogos.map((logo, idx) => (
-                <div className="logo-item" key={idx}>
-                  <img src={`/${logo}`} alt="Research Institute Logo" />
+                <div className="premium-logo-card" key={idx}>
+                  <img src={`/${logo}`} alt="Research Institute Logo" loading="lazy" />
                 </div>
               ))}
             </div>
           </div>
 
-        </div>
-
-        {/* Bottom Full-Width Container */}
-        <div className="recruiter-box recruiters-bottom-box scroll-reveal">
-          <div className="logos-grid bottom-grid">
-            {bottomItems.map((item, idx) => (
-              <div className={item.type === 'text' ? 'logo-text-item' : 'logo-item'} key={idx}>
-                {item.type === 'img' ? (
-                  <img src={`/${item.src}`} alt="Institution Logo" />
-                ) : (
-                  <span>{item.text}</span>
-                )}
-              </div>
-            ))}
+          {/* Top Universities & Sectors */}
+          <div className="recruiter-category">
+            <h3 className="category-title">Top Universities &amp; Target Sectors</h3>
+            <div className="premium-logos-grid bottom-sectors-grid">
+              {bottomItems.map((item, idx) => (
+                <div className={item.type === 'text' ? 'premium-text-card' : 'premium-logo-card'} key={idx}>
+                  {item.type === 'img' ? (
+                    <img src={`/${item.src}`} alt="Institution Logo" loading="lazy" />
+                  ) : (
+                    <span>{item.text}</span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
+
         </div>
 
       </div>

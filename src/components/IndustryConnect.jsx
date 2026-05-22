@@ -34,21 +34,25 @@ const LinkageIcon = () => (
 export default function IndustryConnect() {
   const cards = [
     {
+      id: "internships",
       icon: <BriefcaseIcon />,
       title: 'Internships & Live Projects',
       description: 'Students gain direct industry exposure through structured internship programs and live project collaborations with our corporate partners — building their portfolios before they even graduate.'
     },
     {
+      id: "visits",
       icon: <IndustryIcon />,
       title: 'Industry Visits',
       description: 'Regular visits to pharmaceutical plants, research facilities, and R&D centers ensure students understand real-world operations, quality standards, and professional expectations firsthand.'
     },
     {
+      id: "lectures",
       icon: <LectureIcon />,
       title: 'Guest Lectures & Masterclasses',
       description: "Leading scientists, industry executives, and research directors regularly deliver lectures on campus — giving students access to perspectives and networks they won't find in any textbook."
     },
     {
+      id: "linkage",
       icon: <LinkageIcon />,
       title: 'Academia-Industry Linkage',
       description: 'Strong institutional partnerships with top employers ensure a continuous pipeline of opportunities — from internships and project collaborations to pre-placement offers and campus recruitment drives.'
@@ -56,27 +60,34 @@ export default function IndustryConnect() {
   ];
 
   return (
-    <section className="connect-section" id="industry-connect">
+    <section className="connect-section dark-theme" id="industry-connect">
+      {/* Abstract Glowing Backgrounds */}
+      <div className="glow-circle top-right"></div>
+      <div className="glow-circle bottom-left"></div>
+
       <div className="connect-container">
         
         {/* Title Header */}
-        <div className="connect-title-block">
+        <div className="connect-title-block scroll-reveal">
+          <span className="connect-label">INDUSTRY INTEGRATION</span>
           <h2 className="connect-heading">
-            Industry Connect — How We Bridge Campus to Career
+            How We Bridge <span className="text-highlight">Campus to Career</span>
           </h2>
-          <div className="connect-underline"></div>
+          <p className="connect-subtitle">Our immersive industry connections ensure you step into the professional world with experience, not just theory.</p>
         </div>
 
         {/* 2x2 Grid */}
-        <div className="connect-grid">
-          {cards.map((card, i) => (
-            <div key={i} className="connect-card">
-              <div className="connect-icon-wrapper">
-                {card.icon}
-              </div>
-              <div className="connect-card-content">
-                <h3 className="connect-card-title">{card.title}</h3>
-                <p className="connect-card-description">{card.description}</p>
+        <div className="connect-grid scroll-reveal">
+          {cards.map((card) => (
+            <div key={card.id} className="connect-glass-card">
+              <div className="glass-card-inner">
+                <div className="connect-icon-wrapper">
+                  {card.icon}
+                </div>
+                <div className="connect-card-content">
+                  <h3 className="connect-card-title">{card.title}</h3>
+                  <p className="connect-card-description">{card.description}</p>
+                </div>
               </div>
             </div>
           ))}

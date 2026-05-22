@@ -1,24 +1,25 @@
 .infra-banner-section {
   position: relative;
   width: 100%;
-  min-height: 480px;
+  min-height: 550px;
   display: flex;
   align-items: center;
   background-size: cover;
   background-position: center;
+  background-attachment: fixed; /* Parallax effect */
   background-repeat: no-repeat;
   overflow: hidden;
-  padding: 80px 24px;
+  padding: 100px 24px;
 }
 
-/* Glassmorphism Dark Blue overlay */
+/* Sophisticated Dark Overlay */
 .infra-banner-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(115deg, rgba(0, 52, 143, 0.92) 0%, rgba(21, 101, 192, 0.78) 100%);
+  background: linear-gradient(90deg, rgba(11, 17, 33, 0.95) 0%, rgba(11, 17, 33, 0.6) 50%, rgba(11, 17, 33, 0.3) 100%);
   z-index: 1;
 }
 
@@ -28,58 +29,152 @@
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
-  color: #ffffff;
-  text-align: left;
+}
+
+/* Glassmorphic Card */
+.infra-glass-card {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 50px 40px;
+  max-width: 700px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.infra-glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+.infra-card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(180deg, #F59E0B 0%, #FBBF24 100%);
 }
 
 .infra-banner-title {
-  font-size: 3.1rem;
+  font-size: 3.2rem;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   color: #ffffff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.infra-divider {
+  width: 60px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  margin-bottom: 24px;
 }
 
 .infra-banner-description {
-  font-size: 1.15rem;
-  line-height: 1.75;
-  color: rgba(255, 255, 255, 0.95);
-  max-width: 780px;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #CBD5E1;
+  margin-bottom: 35px;
 }
 
 .infra-highlight {
   color: #ffffff;
   font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.infra-action-btn {
+  background: #ffffff;
+  color: #0F172A;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.infra-action-btn:hover {
+  background: #FDE68A;
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(251, 191, 36, 0.25);
+}
+
+.btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.infra-action-btn:hover .btn-arrow {
+  transform: translateX(4px);
 }
 
 /* Responsiveness Settings */
 @media (max-width: 991px) {
   .infra-banner-section {
-    min-height: 400px;
-    padding: 60px 20px;
+    min-height: 500px;
+    padding: 80px 20px;
   }
   
+  .infra-glass-card {
+    padding: 40px 30px;
+  }
+
   .infra-banner-title {
-    font-size: 2.4rem;
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .infra-banner-section {
+    background-attachment: scroll; /* Disable parallax on mobile */
+  }
+
+  .infra-banner-overlay {
+    background: rgba(11, 17, 33, 0.85); /* Solid dark overlay on mobile */
+  }
+
+  .infra-banner-title {
+    font-size: 2.2rem;
   }
   
   .infra-banner-description {
     font-size: 1.05rem;
-    line-height: 1.65;
   }
 }
 
 @media (max-width: 575px) {
   .infra-banner-section {
-    min-height: 360px;
-    padding: 50px 16px;
+    min-height: 400px;
+    padding: 60px 16px;
   }
   
+  .infra-glass-card {
+    padding: 30px 20px;
+  }
+
   .infra-banner-title {
-    font-size: 1.95rem;
+    font-size: 1.8rem;
   }
   
   .infra-banner-description {

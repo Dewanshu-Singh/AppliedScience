@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Recruiters.css';
 
 export default function Recruiters() {
+  const [activeTab, setActiveTab] = useState('pharma');
+
   const pharmaLogos = [
     'biocon-logo-png_seeklogo-360879.webp',
     'Sun-Pharma-Logo-Vector.webp',
@@ -51,10 +53,11 @@ export default function Recruiters() {
     { type: 'img', src: 'jbbiotech.png' }
   ];
 
-  // Duplicate arrays for seamless infinite scroll
-  const pharmaInfinite = [...pharmaLogos, ...pharmaLogos];
-  const researchInfinite = [...researchLogos, ...researchLogos];
-  const bottomInfinite = [...bottomItems, ...bottomItems];
+  const tabs = [
+    { id: 'pharma', label: 'Pharma & Industry' },
+    { id: 'research', label: 'Research Institutes' },
+    { id: 'sectors', label: 'Universities & Sectors' }
+  ];
 
   return (
     <section className="recruiters-section" id="placements">
@@ -68,47 +71,61 @@ export default function Recruiters() {
           <div className="title-underline"></div>
         </div>
 
-        {/* Marquee Rows */}
-        <div className="recruiters-marquee-wrapper scroll-reveal">
+        {/* Tabbed Interface */}
+        <div className="recruiters-tabs-wrapper scroll-reveal">
           
-          {/* Row 1: Pharma (Scroll Left) */}
-          <div className="marquee-row-container">
-            <h3 className="marquee-row-title">Pharma &amp; Industry</h3>
-            <div className="marquee-track scroll-left">
-              {pharmaInfinite.map((logo, idx) => (
-                <div className="marquee-card" key={idx}>
-                  <img src={`/${logo}`} alt="Pharma Company Logo" loading="lazy" />
-                </div>
-              ))}
-            </div>
+          <div className="recruiters-tabs-header">
+            {tabs.map(tab => (
+              <button 
+                key={tab.id}
+                className={`recruiter-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
 
-          {/* Row 2: Research Institutes (Scroll Right) */}
-          <div className="marquee-row-container">
-            <h3 className="marquee-row-title">Research Institutes</h3>
-            <div className="marquee-track scroll-right">
-              {researchInfinite.map((logo, idx) => (
-                <div className="marquee-card" key={idx}>
-                  <img src={`/${logo}`} alt="Research Institute Logo" loading="lazy" />
+          <div className="recruiters-tab-content">
+            {activeTab === 'pharma' && (
+              <div className="tab-pane fade-in">
+                <div className="tabbed-logos-grid">
+                  {pharmaLogos.map((logo, idx) => (
+                    <div className="tabbed-logo-card" key={idx}>
+                      <img src={`/${logo}`} alt="Pharma Logo" loading="lazy" />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
+            )}
 
-          {/* Row 3: Target Sectors (Scroll Left, Slower) */}
-          <div className="marquee-row-container">
-            <h3 className="marquee-row-title">Top Universities &amp; Target Sectors</h3>
-            <div className="marquee-track scroll-left-slow">
-              {bottomInfinite.map((item, idx) => (
-                <div className={`marquee-card ${item.type === 'text' ? 'text-card' : ''}`} key={idx}>
-                  {item.type === 'img' ? (
-                    <img src={`/${item.src}`} alt="Institution Logo" loading="lazy" />
-                  ) : (
-                    <span>{item.text}</span>
-                  )}
+            {activeTab === 'research' && (
+              <div className="tab-pane fade-in">
+                <div className="tabbed-logos-grid">
+                  {researchLogos.map((logo, idx) => (
+                    <div className="tabbed-logo-card" key={idx}>
+                      <img src={`/${logo}`} alt="Research Logo" loading="lazy" />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            )}
+
+            {activeTab === 'sectors' && (
+              <div className="tab-pane fade-in">
+                <div className="tabbed-logos-grid sectors-grid">
+                  {bottomItems.map((item, idx) => (
+                    <div className={`tabbed-logo-card ${item.type === 'text' ? 'text-card' : ''}`} key={idx}>
+                      {item.type === 'img' ? (
+                        <img src={`/${item.src}`} alt="Institution Logo" loading="lazy" />
+                      ) : (
+                        <span>{item.text}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
         </div>

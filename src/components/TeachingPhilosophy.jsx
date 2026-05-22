@@ -35,24 +35,32 @@ const BulbIcon = () => (
 export default function TeachingPhilosophy() {
   const points = [
     {
+      id: "dynamic",
       icon: <BookIcon />,
       title: 'Dynamic Curriculum',
-      description: 'Our curriculum is not static. It is continuously updated in consultation with industry partners and research leaders to reflect the latest scientific breakthroughs, emerging technologies, and employer expectations.'
+      description: 'Our curriculum is not static. It is continuously updated in consultation with industry partners and research leaders to reflect the latest scientific breakthroughs, emerging technologies, and employer expectations.',
+      gradient: 'card-grad-blue'
     },
     {
+      id: "project",
       icon: <StackIcon />,
       title: 'Project-Based Learning',
-      description: 'From their very first semester, students engage in live, hands-on projects that mirror the challenges faced by working scientists and researchers. Students design experiments, analyze real data, and build the critical thinking skills employers value most.'
+      description: 'From their very first semester, students engage in live, hands-on projects that mirror the challenges faced by working scientists and researchers. Students design experiments, analyze real data, and build the critical thinking skills employers value most.',
+      gradient: 'card-grad-purple'
     },
     {
+      id: "faculty",
       icon: <FacultyIcon />,
       title: 'Experienced Faculty',
-      description: 'Our faculty members are not just educators – they are active researchers leading nationally funded projects. Students learn directly from scientists who are publishing papers, securing grants, and pushing the boundaries of their fields.'
+      description: 'Our faculty members are not just educators – they are active researchers leading nationally funded projects. Students learn directly from scientists who are publishing papers, securing grants, and pushing the boundaries of their fields.',
+      gradient: 'card-grad-orange'
     },
     {
+      id: "interdisciplinary",
       icon: <BulbIcon />,
       title: 'Interdisciplinary Approach',
-      description: 'The future of science is convergent. Our programs deliberately integrate concepts across physics, chemistry, biology, biotechnology, and computational sciences – training graduates who can think across traditional boundaries.'
+      description: 'The future of science is convergent. Our programs deliberately integrate concepts across physics, chemistry, biology, biotechnology, and computational sciences – training graduates who can think across traditional boundaries.',
+      gradient: 'card-grad-green'
     }
   ];
 
@@ -60,34 +68,35 @@ export default function TeachingPhilosophy() {
     <section className="phil-section" id="teaching-philosophy">
       <div className="phil-container">
         
-        {/* Header Block */}
-        <div className="phil-header-block">
-          <span className="phil-badge">TEACHING PHILOSOPHY</span>
-          <h2 className="phil-heading">
-            Nurturing the Next Generation of Innovators
-          </h2>
-          <div className="phil-underline"></div>
-          
-          <p className="phil-description">
-            A degree is only as powerful as the learning methodology behind it. At SGVU's School of Applied Sciences, 
-            every program is designed around a single principle: students learn best when they solve real problems, 
-            not just study them.
-          </p>
-        </div>
+        <div className="phil-split-layout">
+          {/* Sticky Left Header Block */}
+          <div className="phil-sticky-header scroll-reveal">
+            <span className="phil-badge">TEACHING PHILOSOPHY</span>
+            <h2 className="phil-heading">
+              Nurturing the Next Generation of <span className="text-highlight-gold">Innovators</span>
+            </h2>
+            <div className="phil-underline"></div>
+            
+            <p className="phil-description">
+              A degree is only as powerful as the learning methodology behind it. At SGVU's School of Applied Sciences, 
+              every program is designed around a single principle: <strong style={{color: '#0F172A'}}>students learn best when they solve real problems, not just study them.</strong>
+            </p>
+          </div>
 
-        {/* 2x2 Grid of Points */}
-        <div className="phil-grid">
-          {points.map((point, i) => (
-            <div key={i} className="phil-item">
-              <div className="phil-icon-wrapper">
-                {point.icon}
+          {/* Scrolling Right Cards Grid */}
+          <div className="phil-cards-scroll scroll-reveal">
+            {points.map((point) => (
+              <div key={point.id} className={`phil-feature-card ${point.gradient}`}>
+                <div className="phil-icon-wrapper">
+                  {point.icon}
+                </div>
+                <div className="phil-item-content">
+                  <h3 className="phil-item-title">{point.title}</h3>
+                  <p className="phil-item-description">{point.description}</p>
+                </div>
               </div>
-              <div className="phil-item-content">
-                <h3 className="phil-item-title">{point.title}</h3>
-                <p className="phil-item-description">{point.description}</p>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
       </div>

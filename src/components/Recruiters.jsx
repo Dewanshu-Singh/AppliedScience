@@ -66,27 +66,29 @@ export default function Recruiters() {
         {/* Categories Container */}
         <div className="recruiters-content scroll-reveal">
           
-          {/* Pharma & Industry */}
-          <div className="recruiter-category">
-            <h3 className="category-title">Pharma &amp; Industry</h3>
-            <div className="premium-logos-grid">
-              {pharmaLogos.map((logo, idx) => (
-                <div className="premium-logo-card" key={idx}>
-                  <img src={`/${logo}`} alt="Pharma Company Logo" loading="lazy" />
-                </div>
-              ))}
+          <div className="recruiters-split-row">
+            {/* Pharma & Industry */}
+            <div className="recruiter-category">
+              <h3 className="category-title">Pharma &amp; Industry</h3>
+              <div className="premium-logos-grid">
+                {pharmaLogos.map((logo, idx) => (
+                  <div className="premium-logo-card" key={idx}>
+                    <img src={`/${logo}`} alt="Pharma Company Logo" loading="lazy" />
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Research Institutes */}
-          <div className="recruiter-category">
-            <h3 className="category-title">Research Institutes</h3>
-            <div className="premium-logos-grid">
-              {researchLogos.map((logo, idx) => (
-                <div className="premium-logo-card" key={idx}>
-                  <img src={`/${logo}`} alt="Research Institute Logo" loading="lazy" />
-                </div>
-              ))}
+            {/* Research Institutes */}
+            <div className="recruiter-category">
+              <h3 className="category-title">Research Institutes</h3>
+              <div className="premium-logos-grid">
+                {researchLogos.map((logo, idx) => (
+                  <div className="premium-logo-card" key={idx}>
+                    <img src={`/${logo}`} alt="Research Institute Logo" loading="lazy" />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 

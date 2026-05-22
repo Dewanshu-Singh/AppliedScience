@@ -1,6 +1,6 @@
 .recruiters-section {
   width: 100%;
-  padding: 110px 24px 130px;
+  padding: 80px 24px 90px;
   background: radial-gradient(circle at 50% 0%, #ffffff 0%, #F8FAFC 45%, #EFF6FF 100%);
   position: relative;
   overflow: hidden;
@@ -85,7 +85,14 @@
 .recruiters-content {
   display: flex;
   flex-direction: column;
-  gap: 90px;
+  gap: 60px;
+}
+
+.recruiters-split-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: stretch;
 }
 
 .recruiter-category {
@@ -325,6 +332,10 @@
 }
 
 @media (max-width: 991px) {
+  .recruiters-split-row {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
   .spotlight-cards-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;

@@ -71,11 +71,11 @@ function App() {
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Hero />
         <Recognition />
-        <BioDigitalCentre />
-        <Recruiters />
         <IndustryConnect />
         <InfraBanner />
         <AdvancedLabs />
+        <BioDigitalCentre />
+        <Recruiters />
         <ResearchEcosystem />
         <TeachingPhilosophy />
         <Voices />

@@ -116,8 +116,8 @@
 }
 
 .premium-logo-card img {
-  max-width: 120px;
-  max-height: 45px;
+  max-width: 150px;
+  max-height: 60px;
   object-fit: contain;
   transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
@@ -178,12 +178,13 @@
 
   .premium-logo-card, .premium-text-card {
     min-width: calc(50% - 12px);
-    min-height: 80px;
+    min-height: 85px;
+    padding: 10px;
   }
   
   .premium-logo-card img {
-    max-width: 100px;
-    max-height: 40px;
+    max-width: 130px;
+    max-height: 50px;
   }
 }
 

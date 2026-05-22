@@ -5,39 +5,39 @@ export default function Recognition() {
   const recognitionCards = [
     {
       id: 'naac',
-      badge: '🏆 NAAC',
-      badgeClass: 'badge-blue',
-      largeText: 'A+',
-      largeTextClass: 'text-blue',
-      heading: 'Highest Quality Accreditation',
-      description: 'Top institutional grade awarded by the National Assessment & Accreditation Council, Govt. of India.'
+      gridClass: 'span-2 naac-card',
+      badge: '🏆 NAAC A+',
+      badgeClass: 'badge-gold',
+      largeText: 'Highest Quality Accreditation',
+      largeTextClass: 'text-gradient-gold',
+      description: 'Top institutional grade awarded by the National Assessment & Accreditation Council, Government of India. This represents the absolute pinnacle of academic excellence and quality assurance.'
     },
     {
       id: 'nirf',
+      gridClass: 'span-1',
       badge: '🛡️ NIRF',
       badgeClass: 'badge-blue',
-      largeText: 'Ranked',
-      largeTextClass: 'text-blue',
-      heading: 'Nationally Ranked University',
+      largeText: 'Nationally Ranked',
+      largeTextClass: 'text-dark',
       description: "Listed in India's official ranking framework by the Ministry of Education."
     },
     {
       id: 'dst',
+      gridClass: 'span-1',
       badge: '🔬 DST',
       badgeClass: 'badge-blue',
-      largeText: 'Incubator',
-      largeTextClass: 'text-blue',
-      heading: 'On-Campus Biotech Incubator',
-      description: 'Govt-backed Biotechnology Business supporting student & faculty startups.'
+      largeText: 'Govt. Backed Incubator',
+      largeTextClass: 'text-dark',
+      description: 'Biotechnology Business supporting student & faculty startups.'
     },
     {
       id: 'anrf',
+      gridClass: 'span-2 anrf-card',
       badge: '✓ ANRF',
-      badgeClass: 'badge-blue',
-      largeText: 'Funded',
-      largeTextClass: 'text-blue',
-      heading: 'Recognized Research Institution',
-      description: 'Anusandhan National Research Foundation grants for advanced scientific research.'
+      badgeClass: 'badge-purple',
+      largeText: 'Recognized Research Institution',
+      largeTextClass: 'text-gradient-purple',
+      description: 'Anusandhan National Research Foundation grants for advanced scientific research. Empowering the next generation of scientists.'
     }
   ];
 
@@ -46,7 +46,7 @@ export default function Recognition() {
       <div className="recognition-container">
         
         {/* Title Block */}
-        <div className="recognition-title-block">
+        <div className="recognition-title-block scroll-reveal">
           <div className="recognition-section-badge">
             <span className="star-icon">★</span> NATIONAL RECOGNITION
           </div>
@@ -59,30 +59,32 @@ export default function Recognition() {
           </p>
         </div>
 
-        {/* Cards Row Grid */}
-        <div className="recognition-grid">
+        {/* Bento Grid */}
+        <div className="recognition-bento-grid scroll-reveal">
           {recognitionCards.map((card) => (
             <div 
               key={card.id} 
-              className="recognition-card"
+              className={`bento-card ${card.gridClass}`}
             >
-              <div className="card-top-row">
-                <span className={`card-badge ${card.badgeClass}`}>
-                  {card.badge}
-                </span>
+              <div className="bento-card-inner">
+                <div className="bento-top">
+                  <span className={`bento-badge ${card.badgeClass}`}>
+                    {card.badge}
+                  </span>
+                </div>
+                
+                <div className="bento-content">
+                  <h3 className={`bento-heading ${card.largeTextClass}`}>
+                    {card.largeText}
+                  </h3>
+                  <p className="bento-description">
+                    {card.description}
+                  </p>
+                </div>
               </div>
               
-              <div className={`card-large-text ${card.largeTextClass}`}>
-                {card.largeText}
-              </div>
-              
-              <h3 className="card-heading">
-                {card.heading}
-              </h3>
-              
-              <p className="card-description">
-                {card.description}
-              </p>
+              {/* Decorative Background Elements */}
+              <div className="bento-glow"></div>
             </div>
           ))}
         </div>

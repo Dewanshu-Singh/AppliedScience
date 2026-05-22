@@ -5,7 +5,7 @@ export default function Recruiters() {
   const pharmaLogos = [
     'biocon-logo-png_seeklogo-360879.webp',
     'Sun-Pharma-Logo-Vector.webp',
-    'cipla.webp',
+    'cipla2.webp',
     'Abbott-logo-500x286.webp',
     'lupin.png',
     'mankind.webp',

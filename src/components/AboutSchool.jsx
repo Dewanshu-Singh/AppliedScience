@@ -13,53 +13,52 @@ export default function AboutSchool() {
     <section className="aboutschool-section" id="about-school">
       <div className="aboutschool-container">
         
-        {/* Header Block */}
-        <div className="aboutschool-header">
-          <span className="about-label">OUR STORY</span>
-          <h2 className="about-title">About the School</h2>
-          <div className="about-underline"></div>
-        </div>
-
-        {/* 3-Column Cards */}
-        <div className="about-cards-grid">
-          <div className="about-card">
-            <p className="about-card-text">
-              The world's most pressing challenges — from cancer treatment to climate change, from food security to 
-              renewable energy — will not be solved by scientists who think in silos. They will be solved by minds 
-              trained to work across disciplines, merge laboratory precision with computational intelligence, and 
-              turn fundamental research into real-world impact. That is the founding philosophy of the School of 
-              Applied Sciences at Suresh Gyan Vihar University.
-            </p>
+        <div className="about-split-layout">
+          
+          {/* Left Side: Images */}
+          <div className="about-images-wrapper scroll-reveal">
+            <img src="/DSC04753.jpg" alt="Students on Campus" className="about-main-image" loading="lazy" />
+            <img src="/DSC04887.jpg" alt="Lab Research" className="about-secondary-image" loading="lazy" />
+            
+            <div className="about-experience-badge">
+              <span className="years">20+</span>
+              <span className="text">Years of<br/>Excellence</span>
+            </div>
           </div>
 
-          <div className="about-card">
-            <p className="about-card-text">
-              Here, the boundaries between genomics, physics, chemistry, and data science are deliberately 
-              dissolved. Students explore genetic research that offers solutions for hereditary disorders. They 
-              engage with astrophysics that pushes the frontiers of human understanding. They develop 
-              eco-friendly materials and energy-efficient technologies that address the planet's most 
-              urgent sustainability challenges.
-            </p>
-          </div>
+          {/* Right Side: Content */}
+          <div className="about-content-wrapper scroll-reveal">
+            
+            <div className="aboutschool-header-left">
+              <span className="about-label">OUR STORY</span>
+              <h2 className="about-title">About the School</h2>
+              <div className="about-underline"></div>
+            </div>
 
-          <div className="about-card">
-            <p className="about-card-text">
-              But what truly sets this school apart is its unwavering commitment to laboratory-based, 
-              hands-on training. Every student is equipped not just with theoretical knowledge, but with the 
-              practical skills to navigate the dynamic, fast-evolving landscape of modern science — and to 
-              lead within it.
-            </p>
-          </div>
-        </div>
+            <div className="about-text-content">
+              <p className="about-lead-text">
+                The world's most pressing challenges — from cancer treatment to climate change, from food security to renewable energy — will not be solved by scientists who think in silos.
+              </p>
+              <p>
+                Here, the boundaries between genomics, physics, chemistry, and data science are deliberately dissolved. Students explore genetic research that offers solutions for hereditary disorders and engage with astrophysics that pushes the frontiers of human understanding.
+              </p>
+              <p>
+                What truly sets this school apart is its unwavering commitment to laboratory-based, hands-on training. Every student is equipped not just with theoretical knowledge, but with the practical skills to navigate and lead the dynamic landscape of modern science.
+              </p>
+            </div>
 
-        {/* Wide Quote Card */}
-        <div className="about-quote-card">
-          <div className="quote-icon-container">
-            <QuoteSparkleIcon />
+            {/* Inline Quote Block */}
+            <div className="about-quote-inline">
+              <div className="quote-icon-container">
+                <QuoteSparkleIcon />
+              </div>
+              <blockquote className="about-blockquote">
+                "Where India's brightest scientific minds are shaped — with the infrastructure, mentorship, and national recognition to prove it."
+              </blockquote>
+            </div>
+
           </div>
-          <blockquote className="about-blockquote">
-            "Where India's brightest scientific minds are shaped — with the infrastructure, mentorship, and national recognition to prove it."
-          </blockquote>
+          
         </div>
 
       </div>

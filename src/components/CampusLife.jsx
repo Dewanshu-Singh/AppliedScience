@@ -1,8 +1,5 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './CampusLife.css';
-import centrifugeImg from '../assets/campus_life_centrifuge.png';
-import incubatorImg from '../assets/campus_life_incubator.png';
-import studentImg from '../assets/campus_life_student.png';
 
 // Custom icons overlaying the student image
 const UserSearchIcon = () => (
@@ -22,11 +19,65 @@ const LocationStarIcon = () => (
 );
 
 export default function CampusLife() {
+  const slides = [
+    {
+      src: '/DSC04769.jpg',
+      title: 'Advanced Biotechnology Research',
+      desc: 'Students conducting molecular biology profiling and hands-on gene sequencing.'
+    },
+    {
+      src: '/DSC04842.jpg',
+      title: 'Central Instrumentation Facility',
+      desc: 'SGVU students working with sophisticated research grade chromatography systems.'
+    },
+    {
+      src: '/DSC04850.jpg',
+      title: 'Bio-Digital Intelligence Lab',
+      desc: 'Where advanced software platforms integrate biological science with machine learning.'
+    },
+    {
+      src: '/DSC04887.jpg',
+      title: 'Cell Culture Facility',
+      desc: 'Sterile environment labs equipped for mammalian tissue culture and plant cloning.'
+    },
+    {
+      src: '/DSC04906.jpg',
+      title: 'Forensics & Chemistry Analysis',
+      desc: 'Students analysing physical evidence coordinates in our fingerprinting and chemistry facilities.'
+    },
+    {
+      src: '/DSC04914.jpg',
+      title: 'Academic Corridor & Ideation Space',
+      desc: 'Fostering research collaboration and interdisciplinary peer dialogue.'
+    }
+  ];
+
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (isHovered) return;
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, [isHovered, slides.length]);
+
+  const nextSlide = (e) => {
+    e.stopPropagation();
+    setCurrentSlide((prev) => (prev + 1) % slides.length);
+  };
+
+  const prevSlide = (e) => {
+    e.stopPropagation();
+    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
   return (
     <section className="campus-section" id="campus-life">
       <div className="campus-container">
         
-        {/* Top Row: Headers and Centrifuge Image */}
+        {/* Top Row: Headers and Interactive Slider */}
         <div className="campus-top-row">
           <div className="campus-intro">
             <span className="campus-sub-badge">SCHOOL OF APPLIED SCIENCES</span>
@@ -37,16 +88,54 @@ export default function CampusLife() {
             </div>
           </div>
           
-          <div className="campus-large-image-wrapper">
-            <img src={centrifugeImg} alt="Centrifuge Lab Operation at SGVU" className="campus-large-img" />
+          <div 
+            className="campus-slider-container"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
+            {slides.map((slide, idx) => (
+              <div 
+                key={idx} 
+                className={`campus-slide ${idx === currentSlide ? 'active' : ''}`}
+                style={{ backgroundImage: `url(${slide.src})` }}
+              >
+                <div className="campus-slide-overlay"></div>
+                <div className="campus-slide-content">
+                  <span className="campus-slide-number">0{idx + 1} / 0{slides.length}</span>
+                  <h4 className="campus-slide-title">{slide.title}</h4>
+                  <p className="campus-slide-desc">{slide.desc}</p>
+                </div>
+              </div>
+            ))}
+            
+            <button className="slider-control prev" onClick={prevSlide} aria-label="Previous Slide">
+              ←
+            </button>
+            <button className="slider-control next" onClick={nextSlide} aria-label="Next Slide">
+              →
+            </button>
+
+            <div className="slider-dots">
+              {slides.map((_, idx) => (
+                <button 
+                  key={idx} 
+                  className={`slider-dot ${idx === currentSlide ? 'active' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setCurrentSlide(idx);
+                  }}
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Bottom Row: Three Columns */}
         <div className="campus-bottom-grid">
-          {/* Column 1: Laboratory Incubator/Machine Image */}
+          {/* Column 1: Cell Culture/Lab DSLR Image */}
           <div className="campus-col-img-wrapper">
-            <img src={incubatorImg} alt="Hands-on Laboratory Research" className="campus-grid-img" />
+            <img src="/DSC04887.jpg" alt="Hands-on Laboratory Research" className="campus-grid-img" />
           </div>
 
           {/* Column 2: White Info Card */}
@@ -60,12 +149,12 @@ export default function CampusLife() {
             </p>
           </div>
 
-          {/* Column 3: Student Image with Vector Overlays */}
+          {/* Column 3: Forensic/Student DSLR Image with Vector Overlays */}
           <div className="campus-student-wrapper">
             <div className="overlay-icon-left">
               <UserSearchIcon />
             </div>
-            <img src={studentImg} alt="SGVU Science Student" className="campus-student-img" />
+            <img src="/DSC04906.jpg" alt="SGVU Science Student" className="campus-student-img" />
             <div className="overlay-icon-right">
               <LocationStarIcon />
             </div>
@@ -76,3 +165,4 @@ export default function CampusLife() {
     </section>
   );
 }
+

@@ -79,16 +79,164 @@
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.campus-large-image-wrapper:hover {
-  transform: scale(1.02);
+/* Slider Container */
+.campus-slider-container {
+  position: relative;
+  height: 400px;
+  width: 100%;
+  border-radius: 32px;
+  overflow: hidden;
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transform-style: preserve-3d;
+  perspective: 1000px;
 }
 
-.campus-large-img {
+.campus-slider-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 35px 65px rgba(0, 0, 0, 0.35);
+}
+
+.campus-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 380px;
-  object-fit: cover;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.campus-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.campus-slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0, 52, 143, 0.85) 0%, rgba(0, 0, 0, 0.25) 60%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.campus-slide-content {
+  position: relative;
+  z-index: 3;
+  color: #ffffff;
+  max-width: 85%;
+  transform: translateY(15px);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s;
+  text-align: left;
+}
+
+.campus-slide.active .campus-slide-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.campus-slide-number {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-orange);
+  letter-spacing: 0.15em;
   display: block;
+  margin-bottom: 8px;
+}
+
+.campus-slide-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+.campus-slide-desc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+}
+
+/* Slider Controls */
+.slider-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.slider-control:hover {
+  background: #ffffff;
+  color: var(--primary-blue);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  border-color: #ffffff;
+}
+
+.slider-control.prev {
+  left: 20px;
+}
+
+.slider-control.next {
+  right: 20px;
+}
+
+/* Dots Indicator */
+.slider-dots {
+  position: absolute;
+  bottom: 20px;
+  right: 40px;
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.slider-dot {
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+  background: var(--accent-orange);
+  width: 36px;
 }
 
 /* Bottom Grid Layout */
@@ -231,8 +379,20 @@
     font-size: 2.8rem;
   }
 
-  .campus-large-img {
-    height: 300px;
+  .campus-slider-container {
+    height: 320px;
+  }
+
+  .campus-slide {
+    padding: 24px;
+  }
+
+  .campus-slide-title {
+    font-size: 1.45rem;
+  }
+
+  .campus-slide-desc {
+    font-size: 0.88rem;
   }
 
   .campus-bottom-grid {
@@ -270,8 +430,33 @@
     font-size: 1.05rem;
   }
 
-  .campus-large-img {
-    height: 220px;
+  .campus-slider-container {
+    height: 260px;
+  }
+  
+  .campus-slide {
+    padding: 16px;
+  }
+  
+  .campus-slide-title {
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+  
+  .campus-slide-desc {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+  
+  .slider-control {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  
+  .slider-dots {
+    right: 20px;
+    bottom: 12px;
   }
 
   .campus-bottom-grid {

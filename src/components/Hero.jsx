@@ -187,6 +187,24 @@ export default function Hero() {
               Download Brochure
             </a>
           </div>
+
+          <div className="hero-stats-row">
+            <div className="hero-stat-card">
+              <div className="stat-glow"></div>
+              <span className="stat-number">₹50M+</span>
+              <span className="stat-label">Govt. Research Funding</span>
+            </div>
+            <div className="hero-stat-card">
+              <div className="stat-glow"></div>
+              <span className="stat-number">50+</span>
+              <span className="stat-label">Global Recruiters</span>
+            </div>
+            <div className="hero-stat-card">
+              <div className="stat-glow"></div>
+              <span className="stat-number">15+</span>
+              <span className="stat-label">Advanced Research Labs</span>
+            </div>
+          </div>
         </div>
 
         {/* Right Column: Admissions Card Form */}

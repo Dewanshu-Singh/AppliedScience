@@ -106,6 +106,25 @@ export default function Recruiters() {
             </div>
           </div>
 
+          {/* Placements Spotlight Showcase */}
+          <div className="recruiter-category">
+            <h3 className="category-title">Placements Spotlight</h3>
+            <div className="spotlight-cards-grid">
+              <div className="spotlight-3d-card">
+                <img src="/placements_1.png" alt="Placement Record Highlight 1" loading="lazy" />
+                <div className="spotlight-badge">Corporate Placements</div>
+              </div>
+              <div className="spotlight-3d-card">
+                <img src="/placements_2.png" alt="Placement Record Highlight 2" loading="lazy" />
+                <div className="spotlight-badge">Research Internships</div>
+              </div>
+              <div className="spotlight-3d-card">
+                <img src="/placements_3.png" alt="Placement Record Highlight 3" loading="lazy" />
+                <div className="spotlight-badge">Global Alumni Network</div>
+              </div>
+            </div>
+          </div>
+
         </div>
 
       </div>

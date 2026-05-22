@@ -71,6 +71,7 @@ function App() {
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Hero />
         <Recognition />
+        <BioDigitalCentre />
         <Recruiters />
         <IndustryConnect />
         <InfraBanner />
@@ -79,7 +80,6 @@ function App() {
         <TeachingPhilosophy />
         <Voices />
         <Programs />
-        <BioDigitalCentre />
         <CampusLife />
         <AboutSchool />
       </main>

@@ -89,8 +89,8 @@ export default function Programs() {
       title: 'B.Sc.',
       subtitle: 'MULTI-DISCIPLINARY',
       duration: '3 YEARS',
-      headerClass: 'bsc-header',
-      description: 'Choose any three specializations from the eight listed below.',
+      image: '/DSC04906.jpg',
+      description: 'Choose any three specializations from the eight listed below to build a foundation that matches your career goals.',
       specializations: [
         { name: 'Physics', icon: 'physics' },
         { name: 'Chemistry', icon: 'chemistry' },
@@ -106,8 +106,8 @@ export default function Programs() {
       title: 'B.Sc. (Hons.)',
       subtitle: 'HONS. WITH RESEARCH',
       duration: '4 YEARS',
-      headerClass: 'hons-header',
-      description: 'Deep specialization with an integrated research project component.',
+      image: '/DSC04787.jpg',
+      description: 'Deep specialization with an integrated research project component. Prepare for a career in advanced research or industry.',
       specializations: [
         { name: 'Clinical Research', icon: 'clinical' },
         { name: 'Forensic Science', icon: 'forensic' },
@@ -118,8 +118,8 @@ export default function Programs() {
       title: 'M.Sc.',
       subtitle: 'MULTI-DISCIPLINARY',
       duration: '2 YEARS',
-      headerClass: 'msc-header',
-      description: 'Postgraduate research training across foundational and applied sciences.',
+      image: '/DSC04767.jpg',
+      description: 'Postgraduate research training across foundational and applied sciences. Work with expert faculty on real-world problems.',
       specializations: [
         { name: 'Physics', icon: 'physics' },
         { name: 'Forensic Science', icon: 'forensic' },
@@ -132,12 +132,9 @@ export default function Programs() {
   ];
 
   const handleApplyNow = (progName) => {
-    // Scroll smoothly to form section
     const formSection = document.getElementById('apply-form-section');
     if (formSection) {
       formSection.scrollIntoView({ behavior: 'smooth' });
-      
-      // Auto-populate Name Input and focus it
       const nameInput = document.getElementById('name-input');
       if (nameInput) {
         setTimeout(() => {
@@ -152,7 +149,7 @@ export default function Programs() {
       <div className="prog-container">
         
         {/* Header Block */}
-        <div className="prog-header-block">
+        <div className="prog-header-block scroll-reveal">
           <span className="prog-badge">WHAT WE OFFER</span>
           <h2 className="prog-heading">
             Programs Offered
@@ -163,51 +160,58 @@ export default function Programs() {
           </p>
         </div>
 
-        {/* 3-Column Card Layout */}
-        <div className="prog-grid">
-          {programsData.map((prog, index) => (
-            <div key={index} className="prog-card">
-              {/* Card Header Banner */}
-              <div className={`prog-card-header ${prog.headerClass}`}>
-                <div className="prog-header-left">
-                  <h3 className="prog-card-title">{prog.title}</h3>
-                  <span className="prog-card-subtitle">{prog.subtitle}</span>
+        {/* Horizontal Image Cards Layout */}
+        <div className="prog-stack">
+          {programsData.map((prog, index) => {
+            const isReverse = index % 2 !== 0;
+            return (
+              <div key={index} className={`prog-horizontal-card scroll-reveal ${isReverse ? 'reverse' : ''}`}>
+                
+                <div className="prog-card-image-wrapper">
+                  <img src={prog.image} alt={prog.title} className="prog-card-image" loading="lazy" />
+                  <div className="prog-duration-badge-overlay">
+                    {prog.duration}
+                  </div>
                 </div>
-                <div className="prog-duration-badge">
-                  {prog.duration}
-                </div>
-              </div>
 
-              {/* Card Body */}
-              <div className="prog-card-body">
-                <p className="prog-description">{prog.description}</p>
-                
-                <h4 className="specs-heading">SPECIALIZATIONS</h4>
-                
-                <div className="specs-pill-grid">
-                  {prog.specializations.map((spec, sIdx) => (
-                    <div key={sIdx} className="spec-pill">
-                      {getPillIcon(spec.icon)}
-                      <span className="spec-pill-text">{spec.name}</span>
+                <div className="prog-card-content">
+                  <div className="prog-card-header">
+                    <div>
+                      <span className="prog-card-subtitle">{prog.subtitle}</span>
+                      <h3 className="prog-card-title">{prog.title}</h3>
                     </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
 
-              {/* Card Footer */}
-              <div className="prog-card-footer">
-                <span className="specs-count">
-                  {prog.specializations.length} specializations
-                </span>
-                <button 
-                  className="prog-apply-link"
-                  onClick={() => handleApplyNow(prog.title)}
-                >
-                  Apply <span className="apply-arrow">→</span>
-                </button>
+                  <p className="prog-description">{prog.description}</p>
+                  
+                  <div className="specs-section">
+                    <h4 className="specs-heading">AVAILABLE SPECIALIZATIONS</h4>
+                    <div className="specs-pill-grid">
+                      {prog.specializations.map((spec, sIdx) => (
+                        <div key={sIdx} className="spec-pill">
+                          {getPillIcon(spec.icon)}
+                          <span className="spec-pill-text">{spec.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="prog-card-footer">
+                    <span className="specs-count">
+                      {prog.specializations.length} specializations
+                    </span>
+                    <button 
+                      className="prog-apply-btn"
+                      onClick={() => handleApplyNow(prog.title)}
+                    >
+                      Apply Now <span className="apply-arrow">→</span>
+                    </button>
+                  </div>
+                </div>
+
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

@@ -80,7 +80,7 @@ export default function Recruiters() {
 
           <div className="recruiters-split-row">
             {/* Research Institutes */}
-            <div className="recruiter-category">
+            <div className="recruiter-category small-category">
               <h3 className="category-title">Research Institutes</h3>
               <div className="premium-logos-grid">
                 {researchLogos.map((logo, idx) => (
@@ -92,7 +92,7 @@ export default function Recruiters() {
             </div>
 
             {/* Top Universities & Sectors */}
-            <div className="recruiter-category">
+            <div className="recruiter-category small-category">
               <h3 className="category-title">Top Universities &amp; Target Sectors</h3>
               <div className="premium-logos-grid bottom-sectors-grid">
                 {bottomItems.map((item, idx) => (

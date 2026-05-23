@@ -74,10 +74,10 @@ function App() {
         <Recruiters />
         <IndustryConnect />
         <Programs />
-        <TeachingPhilosophy />
+        <BioDigitalCentre />
         <InfraBanner />
         <AdvancedLabs />
-        <BioDigitalCentre />
+        <TeachingPhilosophy />
         <ResearchEcosystem />
         <Voices />
         <CampusLife />

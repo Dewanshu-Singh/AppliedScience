@@ -71,7 +71,6 @@ function App() {
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
         <Hero />
         <Recognition />
-        <AboutSchool />
         <Programs />
         <TeachingPhilosophy />
         <InfraBanner />
@@ -82,6 +81,7 @@ function App() {
         <Recruiters />
         <Voices />
         <CampusLife />
+        <AboutSchool />
       </main>
       <Footer />
     </>

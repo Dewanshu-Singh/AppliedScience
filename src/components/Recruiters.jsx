@@ -92,7 +92,12 @@ export default function Recruiters() {
                 <div className="tabbed-logos-grid">
                   {pharmaLogos.map((logo, idx) => (
                     <div className="tabbed-logo-card" key={idx}>
-                      <img src={`/${logo}`} alt="Pharma Logo" loading="lazy" />
+                      <img 
+                        src={`/${logo}`} 
+                        alt="Pharma Logo" 
+                        loading="lazy" 
+                        style={logo === 'dr-reddys.webp' ? { transform: 'scale(1.3)' } : {}}
+                      />
                     </div>
                   ))}
                 </div>

@@ -1,7 +1,11 @@
 .recognition-section {
   width: 100%;
   padding: 80px 24px 60px;
-  background-color: #ffffff;
+  background-color: #00348f;
+  background-image: linear-gradient(rgba(0, 52, 143, 0.55), rgba(0, 52, 143, 0.75)), url('/new13.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   position: relative;
 }
 
@@ -38,7 +42,7 @@
 }
 
 .recognition-heading {
-  color: var(--primary-blue);
+  color: #ffffff;
   font-size: 2.3rem;
   font-weight: 800;
   line-height: 1.25;
@@ -47,7 +51,7 @@
 }
 
 .recognition-subtitle {
-  color: var(--text-gray);
+  color: rgba(255, 255, 255, 0.85);
   font-size: 1.05rem;
   line-height: 1.6;
   max-width: 720px;
@@ -122,8 +126,37 @@
 }
 
 .bento-top {
-  margin-bottom: auto; /* pushes content to bottom */
-  padding-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: auto;
+  padding-bottom: 24px;
+}
+
+.recognition-icon-wrapper {
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 52, 143, 0.2);
+  margin-bottom: 0;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.bento-card:hover .recognition-icon-wrapper {
+  background-color: var(--accent-blue);
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 6px 15px rgba(0, 52, 143, 0.3);
+}
+
+.recognition-icon-svg {
+  width: 24px;
+  height: 24px;
 }
 
 /* Badges */
@@ -248,17 +281,17 @@
   }
   
   .bento-heading {
-    font-size: 1.5rem !important;
+    font-size: 1.4rem !important;
   }
 
   .bento-card-inner {
-    padding: 28px 24px;
+    padding: 24px 20px;
   }
 }
 
 @media (max-width: 640px) {
   .recognition-section {
-    padding: 60px 16px 40px;
+    padding: 50px 16px 30px;
   }
   
   .recognition-bento-grid {
@@ -266,10 +299,39 @@
   }
   
   .recognition-heading {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
   }
   
   .recognition-subtitle {
     font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .bento-heading {
+    font-size: 1.25rem !important;
+  }
+
+  .bento-description {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .bento-card-inner {
+    padding: 20px 18px;
+  }
+
+  .bento-top {
+    padding-bottom: 20px;
+  }
+
+  .recognition-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .recognition-icon-svg {
+    width: 20px;
+    height: 20px;
   }
 }

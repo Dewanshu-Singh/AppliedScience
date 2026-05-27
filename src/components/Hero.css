@@ -5,9 +5,47 @@
   display: flex;
   align-items: center;
   padding: 60px 24px;
-  background: radial-gradient(circle at 85% 25%, rgba(227, 242, 253, 0.7) 0%, rgba(255, 255, 255, 0) 55%),
-              radial-gradient(circle at 15% 75%, rgba(239, 246, 255, 0.9) 0%, rgba(255, 255, 255, 0) 65%);
   overflow: hidden;
+}
+
+.hero-slider-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: translateX(100px) scale(1.1);
+  filter: blur(5px);
+  transition: opacity 0.2s ease-out, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0px);
+}
+
+.hero-slider-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.05) 100%);
+  z-index: 1;
 }
 
 .hero-section::before {
@@ -58,6 +96,8 @@
   margin: 0 auto;
   align-items: center;
   width: 100%;
+  z-index: 2;
+  position: relative;
 }
 
 /* Left Column: Typography and Content */
@@ -183,10 +223,13 @@
   transform: translateY(2px);
 }
 
-/* Right Column: Admissions Card Form */
 .hero-form-wrapper {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  align-self: flex-start;
+  margin-top: 10px;
   width: 100%;
 }
 
@@ -203,7 +246,6 @@
     0 0 0 6px rgba(0, 52, 143, 0.9);
   width: 100%;
   max-width: 440px;
-  padding: 32px 26px;
   position: relative;
   transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   z-index: 10;
@@ -218,31 +260,44 @@
     0 0 0 6px var(--accent-blue);
 }
 
-.form-badge-container {
+.form-header-floating {
+  text-align: center;
+  margin-bottom: 24px;
   display: flex;
-  justify-content: center;
-  margin-top: -8px;
-  margin-bottom: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 20;
 }
 
 .form-status-badge {
-  background-color: var(--accent-orange);
+  background: linear-gradient(135deg, #FF9800, #F57C00);
   color: #ffffff;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
-  padding: 4px 14px;
-  border-radius: 4px;
-  letter-spacing: 0.05em;
-  box-shadow: 0 4px 10px rgba(255, 179, 0, 0.25);
+  padding: 6px 18px;
+  border-radius: 20px;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 14px rgba(245, 124, 0, 0.3);
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
-.form-title {
+.form-title-floating {
   color: var(--primary-blue);
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-align: center;
-  margin-bottom: 24px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-shadow: 0 4px 15px rgba(255, 255, 255, 0.8);
+}
+
+/* Make the NPF widget container blend better */
+.npf_wgts {
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05);
 }
 
 .admissions-form {
@@ -558,6 +613,10 @@
     gap: 40px;
     text-align: center;
   }
+
+  .hero-form-wrapper {
+    order: -1;
+  }
   
   .hero-content {
     align-items: center;
@@ -736,4 +795,20 @@
     max-width: 320px;
     margin: 30px auto 0;
   }
+}
+
+.spinner-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.btn-secondary-cta.downloading {
+  opacity: 0.8;
+  pointer-events: none;
+  background-color: rgba(0, 52, 143, 0.04);
 }

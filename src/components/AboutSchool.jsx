@@ -11,14 +11,30 @@ const QuoteSparkleIcon = () => (
 export default function AboutSchool() {
   return (
     <section className="aboutschool-section" id="about-school">
+      {/* Video Background */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster="/new1.jpg"
+        className="aboutschool-video-bg"
+      >
+        <source src="/DJI_20251221130906_0019_D_Proxy%20(1)%20(1).mp4" type="video/mp4" />
+      </video>
+      
+      {/* Light Overlay to keep text readable */}
+      <div className="aboutschool-overlay"></div>
+
       <div className="aboutschool-container">
         
         <div className="about-split-layout">
           
           {/* Left Side: Images */}
           <div className="about-images-wrapper scroll-reveal">
-            <img src="/DSC04753.jpg" alt="Students on Campus" className="about-main-image" loading="lazy" />
-            <img src="/DSC04887.jpg" alt="Lab Research" className="about-secondary-image" loading="lazy" />
+            <img src="/new11.jpg" alt="Students on Campus" className="about-main-image" loading="lazy" />
+            <img src="/new12.jpg" alt="Lab Research" className="about-secondary-image" loading="lazy" />
             
             <div className="about-experience-badge">
               <span className="years">20+</span>

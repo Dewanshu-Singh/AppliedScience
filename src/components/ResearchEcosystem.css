@@ -1,6 +1,6 @@
 .eco-section {
   width: 100%;
-  padding: 80px 24px;
+  padding: 50px 24px;
   background-color: #EFF6FF;
   position: relative;
 }
@@ -16,7 +16,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: 50px;
+  margin-bottom: 35px;
 }
 
 .eco-badge {
@@ -48,22 +48,22 @@
 .eco-slider-container {
   width: 100%;
   position: relative;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid #ffffff;
+  border-radius: 28px;
   overflow: hidden;
   box-shadow: 
-    0 30px 60px rgba(0, 52, 143, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-  min-height: 500px;
+    0 20px 40px rgba(0, 52, 143, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  min-height: 420px;
 }
 
 .eco-slider-track {
   position: relative;
   width: 100%;
-  height: 500px;
+  height: 420px;
 }
 
 .eco-slide-card {
@@ -89,7 +89,7 @@
 /* Slide Left Content */
 .eco-slide-content {
   flex: 1;
-  padding: 60px;
+  padding: 45px 40px 70px 50px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -99,26 +99,26 @@
 }
 
 .eco-slide-icon-wrapper {
-  background-color: var(--accent-blue);
+  background-color: var(--primary-blue);
   color: #ffffff;
-  width: 70px;
-  height: 70px;
-  border-radius: 20px;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 30px;
-  box-shadow: 0 10px 25px rgba(30, 136, 229, 0.25);
+  margin-bottom: 20px;
+  box-shadow: 0 8px 16px rgba(0, 52, 143, 0.25);
 }
 
 .ecosystem-icon-svg {
-  width: 32px;
-  height: 32px;
+  width: 24px;
+  height: 24px;
 }
 
 .eco-slide-badge {
   color: var(--accent-blue);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -127,26 +127,26 @@
 
 .eco-slide-title {
   color: var(--primary-blue);
-  font-size: 2.2rem;
+  font-size: 1.85rem;
   font-weight: 800;
   line-height: 1.15;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
   letter-spacing: -0.02em;
 }
 
 .eco-slide-description {
-  color: var(--text-gray);
-  font-size: 1.1rem;
-  line-height: 1.7;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.65;
   max-width: 550px;
 }
 
 /* Slide Right Image */
 .eco-slide-image-wrapper {
-  flex: 1.2;
+  flex: 1.1;
   position: relative;
   overflow: hidden;
-  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
   z-index: 1;
 }
 
@@ -172,14 +172,20 @@
   transform: scale(1.08);
 }
 
-/* Slider Indicators */
-.eco-slider-indicators {
+/* Slider Controls */
+.eco-slider-controls {
   position: absolute;
-  bottom: 40px;
-  left: 60px;
+  bottom: 24px;
+  left: 50px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 10;
+}
+
+.eco-slider-indicators {
   display: flex;
   gap: 12px;
-  z-index: 10;
 }
 
 .eco-indicator-dot {
@@ -200,23 +206,55 @@
   box-shadow: 0 0 12px rgba(0, 52, 143, 0.3);
 }
 
+/* Nav Buttons */
+.eco-nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.eco-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(30, 136, 229, 0.3);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  backdrop-filter: blur(8px);
+}
+
+.eco-nav-btn:hover {
+  background: var(--primary-blue);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 52, 143, 0.2);
+}
+
+.eco-nav-btn:active {
+  transform: translateY(0);
+}
+
 /* Responsiveness Settings */
 @media (max-width: 1199px) {
   .eco-slide-content {
-    padding: 40px;
+    padding: 30px 40px 70px 40px;
   }
-  .eco-slider-indicators {
+  .eco-slider-controls {
     left: 40px;
-    bottom: 30px;
+    bottom: 20px;
   }
   .eco-slide-title {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 }
 
 @media (max-width: 991px) {
   .eco-heading {
-    font-size: 1.95rem;
+    font-size: 1.85rem;
   }
   
   .eco-slide-card {
@@ -224,7 +262,7 @@
   }
   
   .eco-slider-track {
-    height: 700px;
+    height: 580px;
   }
   
   .eco-slide-image-wrapper {
@@ -239,45 +277,55 @@
   .eco-slide-content {
     flex: 1.2;
     padding: 30px;
+    padding-bottom: 75px;
     align-items: center;
     text-align: center;
   }
   
   .eco-slide-description {
-    margin-bottom: 40px;
+    margin-bottom: 30px;
   }
   
-  .eco-slider-indicators {
+  .eco-slider-controls {
     left: 50%;
     transform: translateX(-50%);
-    bottom: 25px;
+    bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
   }
 }
 
 @media (max-width: 575px) {
   .eco-section {
-    padding: 60px 16px;
+    padding: 40px 16px;
   }
   
   .eco-heading {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
   
   .eco-slider-track {
-    height: 650px;
+    height: 520px;
   }
   
   .eco-slide-icon-wrapper {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 16px;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+  }
+
+  .ecosystem-icon-svg {
+    width: 20px;
+    height: 20px;
   }
   
   .eco-slide-title {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
   
   .eco-slide-description {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 }

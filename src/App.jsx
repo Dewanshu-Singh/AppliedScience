@@ -3,6 +3,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import Recognition from './components/Recognition';
 import Recruiters from './components/Recruiters';
+import CampusGallery from './components/CampusGallery';
 import IndustryConnect from './components/IndustryConnect';
 import InfraBanner from './components/InfraBanner';
 import AdvancedLabs from './components/AdvancedLabs';
@@ -72,6 +73,7 @@ function App() {
         <Hero />
         <Recognition />
         <Recruiters />
+        <CampusGallery />
         <IndustryConnect />
         <Programs />
         <BioDigitalCentre />

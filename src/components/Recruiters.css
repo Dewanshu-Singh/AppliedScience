@@ -244,22 +244,40 @@
 
 @media (max-width: 575px) {
   .recruiters-section {
-    padding: 70px 16px;
+    padding: 60px 16px;
   }
 
   .recruiters-heading {
-    font-size: 2.1rem;
+    font-size: 2rem;
+  }
+  
+  .recruiters-subtitle {
+    font-size: 0.95rem;
   }
 
   .recruiters-tabs-header {
-    border-radius: 16px;
-    flex-direction: column;
+    border-radius: 24px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
     width: 100%;
+    padding: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  
+  .recruiters-tabs-header::-webkit-scrollbar {
+    display: none;
   }
 
   .recruiter-tab-btn {
-    width: 100%;
-    border-radius: 12px;
+    width: auto;
+    flex-shrink: 0;
+    border-radius: 20px;
+    white-space: nowrap;
+    padding: 8px 18px;
+    font-size: 0.85rem;
   }
 
   .tabbed-logos-grid {
@@ -267,15 +285,15 @@
   }
 
   .tabbed-logo-card {
-    min-width: calc(50% - 12px);
-    min-height: 75px;
-    padding: 10px 14px;
-    border-radius: 16px;
+    min-width: calc(50% - 6px);
+    min-height: 70px;
+    padding: 10px;
+    border-radius: 12px;
   }
   
   .tabbed-logo-card img {
-    max-width: 100px;
-    max-height: 45px;
+    max-width: 90px;
+    max-height: 40px;
   }
   
   .tabbed-logo-card.text-card {

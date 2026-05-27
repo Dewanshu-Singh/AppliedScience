@@ -325,15 +325,15 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: #ffffff;
-  color: #1e293b;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
+  background-color: var(--primary-blue);
+  color: #ffffff;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 10px rgba(0, 52, 143, 0.2);
   transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
   z-index: 10;
 }
@@ -348,13 +348,13 @@
 
 .campus-student-wrapper:hover .overlay-icon-left {
   transform: translateY(-50%) scale(1.1) rotate(-5deg);
-  background-color: var(--primary-blue);
+  background-color: var(--accent-blue);
   color: #ffffff;
 }
 
 .campus-student-wrapper:hover .overlay-icon-right {
   transform: translateY(-50%) scale(1.1) rotate(5deg);
-  background-color: var(--primary-blue);
+  background-color: var(--accent-blue);
   color: #ffffff;
 }
 

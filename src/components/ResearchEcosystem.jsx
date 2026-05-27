@@ -72,12 +72,20 @@ export default function ResearchEcosystem() {
     }
   ];
 
+  const nextSlide = () => {
+    setActiveIdx((prev) => (prev + 1) % cards.length);
+  };
+
+  const prevSlide = () => {
+    setActiveIdx((prev) => (prev === 0 ? cards.length - 1 : prev - 1));
+  };
+
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % cards.length);
     }, 5000);
     return () => clearInterval(interval);
-  }, [cards.length]);
+  }, [cards.length, activeIdx]);
 
   return (
     <section className="eco-section" id="research-ecosystem">
@@ -118,16 +126,26 @@ export default function ResearchEcosystem() {
             })}
           </div>
 
-          {/* Slider Indicators */}
-          <div className="eco-slider-indicators">
-            {cards.map((_, idx) => (
-              <button 
-                key={idx} 
-                className={`eco-indicator-dot ${idx === activeIdx ? 'active' : ''}`}
-                onClick={() => setActiveIdx(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
+          {/* Slider Controls */}
+          <div className="eco-slider-controls">
+            <div className="eco-slider-indicators">
+              {cards.map((_, idx) => (
+                <button 
+                  key={idx} 
+                  className={`eco-indicator-dot ${idx === activeIdx ? 'active' : ''}`}
+                  onClick={() => setActiveIdx(idx)}
+                  aria-label={`Go to slide ${idx + 1}`}
+                />
+              ))}
+            </div>
+            <div className="eco-nav-buttons">
+              <button className="eco-nav-btn" onClick={prevSlide} aria-label="Previous slide">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button className="eco-nav-btn" onClick={nextSlide} aria-label="Next slide">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
           </div>
         </div>
 

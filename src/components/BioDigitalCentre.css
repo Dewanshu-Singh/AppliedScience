@@ -660,41 +660,105 @@
   .bd-labs-grid {
     grid-template-columns: 1fr;
   }
-  
-  .bd-header-text-layout {
-    flex-direction: column;
-    gap: 12px;
-  }
 }
 
 @media (max-width: 575px) {
   .biodigital-section {
-    padding: 40px 16px;
+    padding: 50px 16px 30px;
   }
   
   .biodigital-container {
-    padding: 20px;
-    border-radius: 20px;
-    border-width: 4px;
+    padding: 24px 20px;
+    border-radius: 24px;
+    border-width: 2px;
+  }
+
+  .bd-header-top-row {
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .bd-header-text-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .bd-title-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  
+  .brain-ai-svg {
+    width: 24px;
+    height: 24px;
   }
   
   .bd-main-title {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
   }
   
   .bd-subtitle {
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  .bd-section-description {
     font-size: 0.95rem;
+    line-height: 1.5;
   }
   
   .bd-card-header {
-    padding: 20px;
+    padding: 20px 20px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bd-card-degree {
+    font-size: 1.35rem;
   }
   
   .bd-card-body {
     padding: 20px;
   }
+
+  .bd-bullet-item {
+    font-size: 0.85rem;
+  }
   
   .bd-lab-card {
-    padding: 16px;
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .bd-lab-icon-container {
+    margin-bottom: 4px;
+  }
+
+  .bd-careers-heading {
+    font-size: 1.35rem;
+  }
+  
+  .bd-career-pill {
+    font-size: 0.8rem;
+    padding: 8px 14px;
+  }
+
+  .bd-whyus-card {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .bd-whyus-item {
+    font-size: 0.85rem;
+  }
+
+  .bd-whyus-cta-btn {
+    padding: 12px 20px;
+    font-size: 0.85rem;
   }
 }

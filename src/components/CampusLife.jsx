@@ -135,7 +135,7 @@ export default function CampusLife() {
         <div className="campus-bottom-grid">
           {/* Column 1: Cell Culture/Lab DSLR Image */}
           <div className="campus-col-img-wrapper">
-            <img src="/DSC04887.jpg" alt="Hands-on Laboratory Research" className="campus-grid-img" />
+            <img src="/new7.jpg" alt="Hands-on Laboratory Research" className="campus-grid-img" loading="lazy" />
           </div>
 
           {/* Column 2: White Info Card */}
@@ -154,7 +154,7 @@ export default function CampusLife() {
             <div className="overlay-icon-left">
               <UserSearchIcon />
             </div>
-            <img src="/DSC04906.jpg" alt="SGVU Science Student" className="campus-student-img" />
+            <img src="/new8.jpg" alt="SGVU Science Student" className="campus-student-img" loading="lazy" />
             <div className="overlay-icon-right">
               <LocationStarIcon />
             </div>

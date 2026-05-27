@@ -1,33 +1,66 @@
 import React from 'react';
 import './AdvancedLabs.css';
 
+const DnaIcon = () => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4.5 10.5C4.5 5.5 8.5 4 12 4s7.5 1.5 7.5 6.5S15.5 17 12 17s-7.5-1.5-7.5-6.5z"></path>
+    <path d="M12 4v13M8.5 7.5h7M6.5 11h11M8.5 14h7"></path>
+  </svg>
+);
+
+const MicroscopeIcon = () => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M6 18h8"></path>
+    <path d="M3 22h18"></path>
+    <path d="M14 22a7 7 0 1 0 0-14h-1"></path>
+    <path d="M9 14h2"></path>
+    <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path>
+    <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path>
+  </svg>
+);
+
+const MagnifyIcon = () => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="11" cy="11" r="8"></circle>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+);
+
+const AtomIcon = () => (
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="3"></circle>
+    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse>
+    <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"></ellipse>
+  </svg>
+);
+
 export default function AdvancedLabs() {
   const labCategories = [
     {
       id: "bio",
       title: "BioSciences & Culture",
-      icon: "🧬",
+      icon: <DnaIcon />,
       items: ['Animal Cell Culture Lab', 'Plant Tissue Culture Lab'],
       gradient: "grad-green"
     },
     {
       id: "nano",
       title: "Nanotech & Chemistry",
-      icon: "🔬",
+      icon: <MicroscopeIcon />,
       items: ['Nano Technology Lab', 'Toxicology & Chemistry'],
       gradient: "grad-blue"
     },
     {
       id: "forensics",
       title: "Cyber & DNA Forensics",
-      icon: "🔍",
+      icon: <MagnifyIcon />,
       items: ['DNA Forensics Lab', 'Cyber Forensics Lab'],
       gradient: "grad-purple"
     },
     {
       id: "materials",
       title: "Materials & Bioinfo",
-      icon: "⚛️",
+      icon: <AtomIcon />,
       items: ['Material Science Lab', 'Bioinformatics Lab'],
       gradient: "grad-orange"
     }
@@ -55,7 +88,7 @@ export default function AdvancedLabs() {
           <div className="labs-bento-grid">
             {labCategories.map((cat) => (
               <div key={cat.id} className="bento-lab-card">
-                <div className={`bento-lab-icon ${cat.gradient}`}>
+                <div className="bento-lab-icon">
                   {cat.icon}
                 </div>
                 <div className="bento-lab-content">

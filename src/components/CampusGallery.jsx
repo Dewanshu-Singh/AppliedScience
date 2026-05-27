@@ -5,7 +5,6 @@ export default function CampusGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
   
   const images = [
-    { src: '/new1.jpg', title: 'Campus Environment' },
     { src: '/new2.jpg', title: 'Interactive Learning' },
     { src: '/new3.jpg', title: 'Student Community' },
     { src: '/new4.jpg', title: 'Global Recognition' },

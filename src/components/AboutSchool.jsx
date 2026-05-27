@@ -18,7 +18,7 @@ export default function AboutSchool() {
         muted
         playsInline
         preload="metadata"
-        poster="/new1.jpg"
+        poster="/new11.jpg"
         className="aboutschool-video-bg"
       >
         <source src="/DJI_20251221130906_0019_D_Proxy%20(1)%20(1).mp4" type="video/mp4" />

@@ -143,7 +143,7 @@ export default function Hero() {
         <div className="hero-form-wrapper" id="apply-form-section">
           <div className="form-header-floating">
             <span className="form-status-badge">ADMISSIONS OPEN 2026</span>
-            <h2 className="form-title-floating">APPLY FOR SGVUEE 2026</h2>
+            <h2 className="form-title-floating">APPLY NOW</h2>
           </div>
           
           <div className="hero-form-card" style={{ padding: '16px' }}>

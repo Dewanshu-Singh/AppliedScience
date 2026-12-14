@@ -40,14 +40,14 @@ export default function AdvancedLabs() {
       id: "bio",
       title: "BioSciences & Culture",
       icon: <DnaIcon />,
-      items: ['Animal Cell Culture Lab', 'Plant Tissue Culture Lab'],
+      items: ['Biotechnology Lab', 'Microbiology Lab', 'Animal Cell Culture Lab', 'Plant Tissue Culture Lab'],
       gradient: "grad-green"
     },
     {
       id: "nano",
-      title: "Nanotech & Chemistry",
+      title: "Instrumentation & Chemistry",
       icon: <MicroscopeIcon />,
-      items: ['Nano Technology Lab', 'Toxicology & Chemistry'],
+      items: ['Advanced Instrumentation Lab', 'Nano Technology Lab', 'Toxicology & Chemistry'],
       gradient: "grad-blue"
     },
     {
@@ -63,6 +63,29 @@ export default function AdvancedLabs() {
       icon: <AtomIcon />,
       items: ['Material Science Lab', 'Bioinformatics Lab'],
       gradient: "grad-orange"
+    }
+  ];
+
+  const featuredLabVisuals = [
+    {
+      title: 'Biotechnology Lab',
+      image: '/DSC04769.jpg',
+      caption: 'Fluorescence imaging, molecular cloning, PCR amplification, and genetic analysis.'
+    },
+    {
+      title: 'Bioinformatics Lab',
+      image: '/DSC04767.jpg',
+      caption: 'Computational sequence modeling, biological databases, and AI-driven analytics.'
+    },
+    {
+      title: 'Microbiology Lab',
+      image: '/DSC04787.jpg',
+      caption: 'Sterile microbial culturing, B.O.D. incubators, and diagnostic assay workstations.'
+    },
+    {
+      title: 'Advanced Instrumentation Lab',
+      image: '/DSC04753.jpg',
+      caption: 'Biospectrometry, gradient thermal cyclers, chromatography, and analytical systems.'
     }
   ];
 
@@ -127,6 +150,22 @@ export default function AdvancedLabs() {
             <div className="bento-blob blob-2"></div>
           </div>
 
+        </div>
+
+        {/* Dedicated Visual Showcase for Core Laboratories */}
+        <div className="labs-visual-grid scroll-reveal">
+          {featuredLabVisuals.map((lab) => (
+            <div key={lab.title} className="lab-visual-card">
+              <div className="lab-visual-img-wrap">
+                <img src={lab.image} alt={lab.title} className="lab-visual-img" loading="lazy" />
+                <div className="lab-visual-overlay"></div>
+              </div>
+              <div className="lab-visual-body">
+                <h3 className="lab-visual-title">{lab.title}</h3>
+                <p className="lab-visual-caption">{lab.caption}</p>
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>

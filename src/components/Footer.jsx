@@ -53,8 +53,12 @@ const MailIcon = () => (
   </svg>
 );
 
-export default function Footer() {
+export default function Footer({ onNavigatePage, onNavigateHome }) {
   const handleScrollToApply = () => {
+    if (onNavigateHome) {
+      onNavigateHome('apply-form-section');
+      return;
+    }
     const formSection = document.getElementById('apply-form-section');
     if (formSection) {
       formSection.scrollIntoView({ behavior: 'smooth' });
@@ -69,11 +73,20 @@ export default function Footer() {
     e.preventDefault();
     if (targetId === 'apply-form-section') {
       handleScrollToApply();
+    } else if (onNavigateHome) {
+      onNavigateHome(targetId);
     } else {
       const targetElement = document.getElementById(targetId);
       if (targetElement) {
         targetElement.scrollIntoView({ behavior: 'smooth' });
       }
+    }
+  };
+
+  const handlePageLinkClick = (e, pageKey) => {
+    e.preventDefault();
+    if (onNavigatePage) {
+      onNavigatePage(pageKey);
     }
   };
 
@@ -86,7 +99,7 @@ export default function Footer() {
         <div className="pre-footer-container">
           <div className="pre-footer-left">
             <h2 className="pre-footer-title">Your Future in Science Starts Here.</h2>
-            <p className="pre-footer-subtitle">Admissions Open — Apply Now for 2026–27</p>
+            <p className="pre-footer-subtitle">Admissions Open — Apply Now for 2027–28</p>
             <button className="pre-footer-cta-btn" onClick={handleScrollToApply}>
               Apply Now <span className="arrow-span">→</span>
             </button>
@@ -99,7 +112,7 @@ export default function Footer() {
             <div className="pre-footer-contact-details">
               <div className="pf-detail-item">
                 <span className="pf-label">Email:</span>
-                <span className="pf-value">admission@mygyanvihar.com</span>
+                <a href="mailto:admissions@mygyanvihar.com" className="pf-value">admissions@mygyanvihar.com</a>
               </div>
               <div className="pf-detail-item">
                 <span className="pf-label">Call:</span>
@@ -128,9 +141,8 @@ export default function Footer() {
               <img src="/sgvu-logo.png" alt="Suresh Gyan Vihar University Logo" className="footer-logo-img" />
             </div>
             <p className="footer-branding-desc">
-              Suresh Gyan Vihar University is a self-financed state university located in Jaipur, Rajasthan, India. 
-              In 2017, the university became the first private university in Rajasthan to be awarded an 'A' grade 
-              by NAAC.
+              Suresh Gyan Vihar University is a private university established under a Rajasthan State Act
+              located in Jaipur, Rajasthan, India. Accredited by NAAC with an &apos;A+&apos; Grade.
             </p>
             <div className="footer-socials">
               <a href="https://www.linkedin.com/school/sgvu/" target="_blank" rel="noopener noreferrer" className="social-icon-link" aria-label="LinkedIn">
@@ -159,12 +171,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#programs" onClick={(e) => handleLinkClick(e, 'programs')}>
+                <a href="#fee-structure" onClick={(e) => handlePageLinkClick(e, 'fees')}>
                   Course Fee Structure
                 </a>
               </li>
               <li>
-                <a href="#programs" onClick={(e) => handleLinkClick(e, 'programs')}>
+                <a href="#scholarships" onClick={(e) => handlePageLinkClick(e, 'scholarships')}>
                   Scholarship Details
                 </a>
               </li>
@@ -174,7 +186,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#apply-form-section" onClick={(e) => handleLinkClick(e, 'apply-form-section')}>
+                <a href="#anti-ragging-policy" onClick={(e) => handlePageLinkClick(e, 'anti-ragging')}>
                   Anti-Ragging Policy
                 </a>
               </li>
@@ -204,7 +216,7 @@ export default function Footer() {
                 <div className="contact-icon-wrapper">
                   <MailIcon />
                 </div>
-                <span className="contact-text">admissions@gyanvihar.org</span>
+                <a href="mailto:admissions@mygyanvihar.com" className="contact-text">admissions@mygyanvihar.com</a>
               </li>
             </ul>
           </div>
@@ -215,7 +227,7 @@ export default function Footer() {
               <h4 className="help-card-title">Admissions Help</h4>
               <div className="help-card-underline"></div>
               <p className="help-card-desc">
-                Speak with our admissions team for B.Sc. and M.Sc. programs 2026–27.
+                Speak with our admissions team for B.Sc. and M.Sc. programs 2027–28.
               </p>
               <div className="help-card-phone">Call: 83066 94440</div>
               <button className="help-card-cta-btn" onClick={handleScrollToApply}>
@@ -231,7 +243,7 @@ export default function Footer() {
       <div className="copyright-bar">
         <div className="copyright-container">
           <span className="copyright-left">
-            © 2026 Suresh Gyan Vihar University. All Rights Reserved.
+            © 2027 Suresh Gyan Vihar University. All Rights Reserved.
           </span>
           <span className="copyright-right">
             Accredited with NAAC 'A+' Grade · NIRF Ranked University

@@ -1,5 +1,6 @@
 import React from 'react';
 import './AboutSchool.css';
+import cellCultureImg from '../assets/campus_life_incubator.png';
 
 const QuoteSparkleIcon = () => (
   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--accent-blue)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="quote-sparkle-svg">
@@ -33,8 +34,8 @@ export default function AboutSchool() {
           
           {/* Left Side: Images */}
           <div className="about-images-wrapper scroll-reveal">
-            <img src="/new11.jpg" alt="Students on Campus" className="about-main-image" loading="lazy" />
-            <img src="/new12.jpg" alt="Lab Research" className="about-secondary-image" loading="lazy" />
+            <img src={cellCultureImg} alt="Cell Line Culture Incubator Facility" className="about-main-image" loading="lazy" />
+            <img src="/DSC04784.jpg" alt="Cell Culture and Microbiology Research" className="about-secondary-image" loading="lazy" />
             
             <div className="about-experience-badge">
               <span className="years">20+</span>

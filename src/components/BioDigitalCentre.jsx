@@ -7,17 +7,6 @@ const AIStarIcon = () => (
   </svg>
 );
 
-const ShodhAILogo = () => (
-  <div className="shodh-logo-wrapper">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="shodh-logo-svg">
-      <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-      <path d="M2 17l10 5 10-5"></path>
-      <path d="M2 12l10 5 10-5"></path>
-    </svg>
-    <span className="shodh-logo-text">Shodh AI</span>
-  </div>
-);
-
 const BrainAIIcon = () => (
   <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="brain-ai-svg">
     <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.9 1"></path>
@@ -108,8 +97,10 @@ export default function BioDigitalCentre() {
       major: 'Bioinformatics (with AI)',
       duration: '3 YEARS',
       description: 'Foundations in molecular biology, programming, and AI for biological data.',
+      eligibility: '10+2 (PCB / PCM / Biotechnology / Computer Science) from a recognized board',
+      fee: 'As per SGVU Admission Brochure',
       points: [
-        'Molecular Biology & Genetics',
+        'Computational Drug Design',
         'Programming (Python, R)',
         'Data Analytics & Visualization',
         'AI & Machine Learning',
@@ -122,6 +113,8 @@ export default function BioDigitalCentre() {
       major: 'Bioinformatics (with AI)',
       duration: '2 YEARS',
       description: 'Advanced computational biology, deep learning and structural bioinformatics.',
+      eligibility: 'B.Sc. / B.Tech. in Life Sciences, Biotechnology, CS or Allied Sciences',
+      fee: 'As per SGVU Admission Brochure',
       points: [
         'Advanced Bioinformatics & Computational Biology',
         'Deep Learning in Life Sciences',
@@ -195,16 +188,13 @@ export default function BioDigitalCentre() {
                 </div>
                 <div className="bd-titles">
                   <h2 className="bd-main-title">
-                    Centre for Bio-Digital Intelligence with Shodh AI
+                    Centre of Generative Biology with Shodh AI
                   </h2>
                   <h3 className="bd-subtitle">
-                    Transforming Biology through Artificial Intelligence & Data Science
+                    From sequence to solution: AI-designed biology for real-world problems.
                   </h3>
                 </div>
               </div>
-            </div>
-            <div className="bd-header-brand-container">
-              <ShodhAILogo />
             </div>
           </div>
           <p className="bd-section-description">
@@ -240,6 +230,17 @@ export default function BioDigitalCentre() {
                     ))}
                   </ul>
 
+                  <div className="bd-card-meta-strip">
+                    <div className="bd-meta-item">
+                      <span className="bd-meta-label">Eligibility:</span>
+                      <span className="bd-meta-value">{prog.eligibility}</span>
+                    </div>
+                    <div className="bd-meta-item">
+                      <span className="bd-meta-label">Fee Structure:</span>
+                      <span className="bd-meta-value">{prog.fee}</span>
+                    </div>
+                  </div>
+
                   <div className="bd-card-outcome-panel">
                     <p className="bd-outcome-text">{prog.outcome}</p>
                   </div>
@@ -252,6 +253,21 @@ export default function BioDigitalCentre() {
         {/* State of the Art Labs */}
         <div className="bd-sub-section">
           <h4 className="bd-sub-label">STATE-OF-THE-ART LABS & INFRASTRUCTURE</h4>
+
+          {/* Apple Lab Banner Tile */}
+          <div className="bd-apple-lab-banner">
+            <div className="bd-apple-banner-overlay"></div>
+            <div className="bd-apple-banner-content">
+              <div className="bd-apple-banner-badge">DEDICATED COMPUTATIONAL HUB</div>
+              <h3 className="bd-apple-banner-title">Apple Lab — Digital Innovation &amp; AI Biology Studio</h3>
+              <p className="bd-apple-banner-desc">
+                Equipped with high-performance Apple iMac workstations for generative biology modeling,
+                protein structure visualization, deep learning workflows, and interactive genomic analytics.
+              </p>
+            </div>
+            <div className="bd-apple-banner-pill">Apple iMac Fleet • AI &amp; Bio-Design</div>
+          </div>
+
           <div className="bd-labs-grid">
             {labs.map((lab, idx) => (
               <div key={idx} className="bd-lab-card">

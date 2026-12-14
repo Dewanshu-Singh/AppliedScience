@@ -150,12 +150,28 @@
   color: var(--accent-blue);
 }
 
+.hero-tagline {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primary-blue);
+  letter-spacing: -0.01em;
+  margin-bottom: 12px;
+}
+
 .hero-description {
   color: var(--text-gray);
-  font-size: 1.05rem;
+  font-size: 1.03rem;
   line-height: 1.65;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
   max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-closing-line {
+  color: var(--primary-blue);
+  font-size: 1.08rem;
 }
 
 .hero-actions {

@@ -53,7 +53,7 @@ export default function ResearchEcosystem() {
       icon: <ChipIcon />,
       title: 'High-End Advanced Instrumentation Facility',
       badge: 'INDUSTRY-GRADE EQUIPMENT',
-      image: '/DSC04850.jpg',
+      image: '/DSC04787.jpg',
       description: 'A sophisticated instrumentation facility with equipment relevant to targeted industries and the national R&D sector – giving students proficiency on the same tools used in CSIR labs, pharmaceutical R&D centers, and leading hospitals.'
     },
     {

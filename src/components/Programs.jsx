@@ -78,12 +78,29 @@ const getPillIcon = (type) => {
           <path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1M21 16v1a2 2 0 0 1-2 2H10M12 3v16M8 6h8M3 12h6M15 12h6"></path>
         </svg>
       );
+    case 'biological':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="pill-icon">
+          <path d="M7 20h10"></path>
+          <path d="M10 20c5.5-2.5.8-6.4 3-10"></path>
+          <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path>
+          <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path>
+        </svg>
+      );
+    case 'embryology':
+      return (
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="pill-icon">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="12" cy="12" r="1.2"></circle>
+        </svg>
+      );
     default:
       return null;
   }
 };
 
-export default function Programs() {
+export default function Programs({ onNavigatePage }) {
   const programsData = [
     {
       title: 'B.Sc.',
@@ -91,6 +108,8 @@ export default function Programs() {
       duration: '3 YEARS',
       headerClass: 'bsc-header',
       description: 'Choose any three specializations from the eight listed below.',
+      eligibility: '10+2 (PCB / PCM) from a recognized board',
+      fee: 'As per SGVU Admission Brochure',
       specializations: [
         { name: 'Physics', icon: 'physics' },
         { name: 'Chemistry', icon: 'chemistry' },
@@ -103,15 +122,18 @@ export default function Programs() {
       ]
     },
     {
-      title: 'B.Sc. (Hons.)',
+      title: 'B.Sc. Hons/Hons With Research',
       subtitle: 'HONS. WITH RESEARCH',
       duration: '4 YEARS',
       headerClass: 'hons-header',
       description: 'Deep specialization with an integrated research project component.',
+      eligibility: '10+2 (PCB / PCM) from a recognized board',
+      fee: 'As per SGVU Admission Brochure',
       specializations: [
-        { name: 'Clinical Research', icon: 'clinical' },
-        { name: 'Forensic Science', icon: 'forensic' },
-        { name: 'Biotechnology', icon: 'dna' }
+        { name: 'Biotechnology', icon: 'dna' },
+        { name: 'Forensic Sciences', icon: 'forensic' },
+        { name: 'Biological Sciences', icon: 'biological' },
+        { name: 'Clinical Research', icon: 'clinical' }
       ]
     },
     {
@@ -120,13 +142,16 @@ export default function Programs() {
       duration: '2 YEARS',
       headerClass: 'msc-header',
       description: 'Postgraduate research training across foundational and applied sciences.',
+      eligibility: 'B.Sc. in relevant Science stream from a recognized university',
+      fee: 'As per SGVU Admission Brochure',
       specializations: [
         { name: 'Physics', icon: 'physics' },
         { name: 'Forensic Science', icon: 'forensic' },
         { name: 'Mathematics', icon: 'math' },
         { name: 'Biotechnology', icon: 'dna' },
         { name: 'Microbiology', icon: 'virus' },
-        { name: 'Chemistry', icon: 'chemistry' }
+        { name: 'Chemistry', icon: 'chemistry' },
+        { name: 'Clinical Embryology', icon: 'embryology' }
       ]
     }
   ];
@@ -191,6 +216,28 @@ export default function Programs() {
                       <span className="spec-pill-text">{spec.name}</span>
                     </div>
                   ))}
+                </div>
+
+                <div className="prog-meta-box">
+                  <div className="prog-meta-row">
+                    <span className="prog-meta-label">Eligibility:</span>
+                    <span className="prog-meta-value">{prog.eligibility}</span>
+                  </div>
+                  <div className="prog-meta-row">
+                    <span className="prog-meta-label">Fee Structure:</span>
+                    <span className="prog-meta-value">
+                      {prog.fee}{' '}
+                      {onNavigatePage && (
+                        <button
+                          type="button"
+                          className="prog-fee-link"
+                          onClick={() => onNavigatePage('fees')}
+                        >
+                          View Details →
+                        </button>
+                      )}
+                    </span>
+                  </div>
                 </div>
               </div>
 

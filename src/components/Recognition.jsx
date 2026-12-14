@@ -72,11 +72,16 @@ export default function Recognition() {
       id: 'anrf',
       icon: <AnrfIcon />,
       gridClass: 'span-2 anrf-card',
-      badge: 'ANRF',
+      badge: null,
       badgeClass: 'badge-purple',
       largeText: 'Recognized Research Institution',
       largeTextClass: 'text-gradient-purple',
-      description: 'Anusandhan National Research Foundation grants for advanced scientific research. Empowering the next generation of scientists.'
+      agencies: [
+        { code: 'ANRF', full: 'Anusandhan National Research Foundation', logo: '/ANRF.png' },
+        { code: 'DSIR', full: 'Dept. of Scientific & Industrial Research', logo: '/DSIR logo.png' },
+        { code: 'DBT', full: 'Dept. of Biotechnology, Govt. of India', logo: '/dbt.png' }
+      ],
+      description: 'Supported by ANRF, DSIR, and DBT grants for advanced scientific research, empowering the next generation of scientists.'
     }
   ];
 
@@ -110,15 +115,26 @@ export default function Recognition() {
                   <div className="recognition-icon-wrapper">
                     {card.icon}
                   </div>
-                  <span className={`bento-badge ${card.badgeClass}`}>
-                    {card.badge}
-                  </span>
+                  {card.badge && (
+                    <span className={`bento-badge ${card.badgeClass}`}>
+                      {card.badge}
+                    </span>
+                  )}
                 </div>
                 
                 <div className="bento-content">
                   <h3 className={`bento-heading ${card.largeTextClass}`}>
                     {card.largeText}
                   </h3>
+                  {card.agencies && (
+                    <div className="bento-agencies-logos">
+                      {card.agencies.map((agency) => (
+                        <div key={agency.code} className="bento-agency-logo-card" title={agency.full}>
+                          <img src={agency.logo} alt={agency.full} className={`agency-logo-img agency-logo-${agency.code.toLowerCase()}`} loading="lazy" />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <p className="bento-description">
                     {card.description}
                   </p>

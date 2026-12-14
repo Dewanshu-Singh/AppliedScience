@@ -229,7 +229,61 @@
   color: #475569;
 }
 
-/* Glow Effects */
+.bento-agencies-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.bento-agency-logo-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(147, 51, 234, 0.22);
+  border-radius: 14px;
+  padding: 12px 22px;
+  height: 96px;
+  box-shadow: 0 6px 16px rgba(126, 34, 206, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bento-agency-logo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(126, 34, 206, 0.14);
+}
+
+.agency-logo-img {
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.agency-logo-anrf {
+  height: 60px;
+}
+
+.agency-logo-dsir {
+  height: 76px;
+}
+
+.agency-logo-dbt {
+  height: 74px;
+}
+
+@media (max-width: 640px) {
+  .bento-agency-logo-card {
+    height: 78px;
+    padding: 8px 16px;
+  }
+
+  .agency-logo-anrf { height: 48px; }
+  .agency-logo-dsir { height: 60px; }
+  .agency-logo-dbt { height: 58px; }
+}
+
 .bento-glow {
   position: absolute;
   bottom: -50px;

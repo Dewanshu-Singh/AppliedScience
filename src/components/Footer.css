@@ -121,6 +121,11 @@
 .pf-value {
   color: #ffffff;
   font-weight: 600;
+  text-decoration: none;
+}
+
+a.pf-value:hover {
+  text-decoration: underline;
 }
 
 /* 2. Main Footer links layout */
@@ -266,6 +271,12 @@
   font-size: 0.9rem;
   line-height: 1.45;
   font-weight: 600;
+  text-decoration: none;
+}
+
+a.contact-text:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
 }
 
 /* Column 4: Admissions Help Card */

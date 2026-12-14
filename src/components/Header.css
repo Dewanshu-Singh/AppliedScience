@@ -15,15 +15,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 5px 24px;
   width: 100%;
+  gap: 16px;
+}
+
+.header-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  flex-shrink: 0;
 }
 
 .logo-link {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .logo-img {
@@ -39,10 +48,59 @@
   transform: scale(2.05);
 }
 
+.header-accreditations {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid #E2E8F0;
+}
+
+.accred-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.accred-slot-naac {
+  width: 162px;
+}
+
+.accred-slot-nirf {
+  width: 68px;
+}
+
+.accred-slot-qs {
+  width: 48px;
+}
+
+.accred-logo {
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.accred-naac {
+  height: 94px;
+}
+
+.accred-nirf {
+  height: 54px;
+}
+
+.accred-qs {
+  height: 58px;
+}
+
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 20px;
 }
 
 .nav-link {
@@ -127,7 +185,50 @@
 }
 
 /* Mobile Responsiveness Styles */
+@media (max-width: 1180px) {
+  .header-brand-group {
+    gap: 68px;
+  }
+
+  .accred-slot {
+    height: 44px;
+  }
+
+  .accred-slot-naac { width: 138px; }
+  .accred-slot-nirf { width: 58px; }
+  .accred-slot-qs { width: 42px; }
+
+  .accred-naac { height: 80px; }
+  .accred-nirf { height: 46px; }
+  .accred-qs { height: 50px; }
+
+  .nav-menu {
+    gap: 16px;
+  }
+}
+
 @media (max-width: 991px) {
+  .header-brand-group {
+    gap: 58px;
+  }
+
+  .accred-slot {
+    height: 38px;
+  }
+
+  .accred-slot-naac { width: 120px; }
+  .accred-slot-nirf { width: 52px; }
+  .accred-slot-qs { width: 36px; }
+
+  .accred-naac { height: 70px; }
+  .accred-nirf { height: 40px; }
+  .accred-qs { height: 44px; }
+
+  .header-accreditations {
+    gap: 8px;
+    padding-left: 10px;
+  }
+
   .nav-menu {
     position: fixed;
     top: 0;
@@ -188,5 +289,11 @@
 
   .hamburger.toggle .bar3 {
     transform: rotate(45deg) translate(-5px, -5px);
+  }
+}
+
+@media (max-width: 560px) {
+  .header-accreditations {
+    display: none;
   }
 }

@@ -80,13 +80,23 @@ export default function Hero() {
             <span className="title-primary">School of</span><br />
             <span className="title-accent">Applied Sciences</span>
           </h1>
-          
-          <p className="hero-description">
-            The ultimate measure of any university is not just what happens inside its classrooms — 
-            it's where its graduates go next. At SGVU's School of Applied Sciences, our alumni are 
-            building careers at India's most respected research organizations, global pharmaceutical 
-            companies, and leading academic institutions. This isn't aspiration — this is track record.
-          </p>
+
+          <p className="hero-tagline">Decode Life. Design the Future.</p>
+
+          <div className="hero-description">
+            <p>
+              The next medical breakthrough could begin with a gene, a line of code, or you. At SGVU&apos;s
+              School of Applied Sciences, explore Biotechnology and AI-powered Bioinformatics through
+              hands-on work in genomics, drug discovery and data science.
+            </p>
+            <p>
+              Start with a B.Sc. or specialize with an M.Sc., and prepare for high-growth, rewarding
+              careers in biopharma, healthcare analytics, genomics and research.
+            </p>
+            <p className="hero-closing-line">
+              <strong>Your future in science starts here.</strong>
+            </p>
+          </div>
           
           <div className="hero-actions">
             <button 
@@ -142,7 +152,7 @@ export default function Hero() {
         {/* Right Column: Admissions Card Form */}
         <div className="hero-form-wrapper" id="apply-form-section">
           <div className="form-header-floating">
-            <span className="form-status-badge">ADMISSIONS OPEN 2026</span>
+            <span className="form-status-badge">ADMISSIONS OPEN 2027–28</span>
             <h2 className="form-title-floating">APPLY NOW</h2>
           </div>
           

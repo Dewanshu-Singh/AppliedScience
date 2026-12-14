@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Recognition from './components/Recognition';
@@ -14,10 +14,57 @@ import Programs from './components/Programs';
 import BioDigitalCentre from './components/BioDigitalCentre';
 import CampusLife from './components/CampusLife';
 import AboutSchool from './components/AboutSchool';
+import InfoPages from './components/InfoPages';
 import Footer from './components/Footer';
 
+const HASH_TO_PAGE = {
+  '#fee-structure': 'fees',
+  '#scholarships': 'scholarships',
+  '#anti-ragging-policy': 'anti-ragging'
+};
+
+const PAGE_TO_HASH = {
+  fees: '#fee-structure',
+  scholarships: '#scholarships',
+  'anti-ragging': '#anti-ragging-policy'
+};
+
 function App() {
+  const [activePage, setActivePage] = useState(() => HASH_TO_PAGE[window.location.hash] || 'home');
+
   useEffect(() => {
+    const handleHashChange = () => {
+      setActivePage(HASH_TO_PAGE[window.location.hash] || 'home');
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const handleNavigatePage = (pageKey) => {
+    const hash = PAGE_TO_HASH[pageKey] || '';
+    if (hash) {
+      window.location.hash = hash;
+    }
+    setActivePage(pageKey);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavigateHome = (sectionId) => {
+    if (window.location.hash && HASH_TO_PAGE[window.location.hash]) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    setActivePage('home');
+    if (sectionId) {
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    if (activePage !== 'home') return undefined;
     // Select elements that should animate on scroll
     const selectorsToReveal = [
       '.hero-container > div',
@@ -65,27 +112,38 @@ function App() {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [activePage]);
+
   return (
     <>
-      <Header />
+      <Header onNavigateHome={handleNavigateHome} />
       <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <Hero />
-        <Recognition />
-        <Recruiters />
-        <CampusGallery />
-        <IndustryConnect />
-        <Programs />
-        <BioDigitalCentre />
-        <InfraBanner />
-        <AdvancedLabs />
-        <TeachingPhilosophy />
-        <ResearchEcosystem />
-        <Voices />
-        <CampusLife />
-        <AboutSchool />
+        {activePage === 'home' ? (
+          <>
+            <Hero />
+            <Recognition />
+            <Recruiters />
+            <CampusGallery />
+            <IndustryConnect />
+            <Programs onNavigatePage={handleNavigatePage} />
+            <BioDigitalCentre />
+            <InfraBanner />
+            <AdvancedLabs />
+            <TeachingPhilosophy />
+            <ResearchEcosystem />
+            <Voices />
+            <CampusLife />
+            <AboutSchool />
+          </>
+        ) : (
+          <InfoPages
+            page={activePage}
+            onBackHome={handleNavigateHome}
+            onNavigatePage={handleNavigatePage}
+          />
+        )}
       </main>
-      <Footer />
+      <Footer onNavigatePage={handleNavigatePage} onNavigateHome={handleNavigateHome} />
     </>
   );
 }
